@@ -1,0 +1,14 @@
+{
+  "ownerNames": ["Competitor One, Inc.", "Competitor Two LLC", "Rival Brands GmbH"],
+  "statusFilter": "live",
+  "newFilingsDays": 30,
+  "watchMode": true,
+  "onlyChanges": true,
+  "firstRunMode": "baseline",
+  "sortBy": "newest",
+  "maxResultsPerQuery": 100,
+  "stateKey": "competitor-watchlist",
+  "notifyWebhookUrl": "https://alerts.example.com/trademark-webhook",
+  "notifyOnlyOnChanges": true,
+  "notifyIncludeDeadlines": true
+}

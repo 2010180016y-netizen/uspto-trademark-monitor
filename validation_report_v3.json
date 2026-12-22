@@ -1,0 +1,285 @@
+{
+  "actorVersion": "3.0.0",
+  "startedAt": "2026-12-22T12:50:31.113835+00:00",
+  "scenarios": {
+    "H_mark_image_url_probe": {
+      "elapsedSeconds": 4.0,
+      "probes": [
+        {
+          "serial": "99505727",
+          "url": "https://tsdr.uspto.gov/img/99505727/large",
+          "elapsedMs": 260,
+          "status": 200,
+          "contentType": "image/png",
+          "bytes": 4051,
+          "pngMagic": true
+        },
+        {
+          "serial": "87178985",
+          "url": "https://tsdr.uspto.gov/img/87178985/large",
+          "elapsedMs": 173,
+          "status": 200,
+          "contentType": "image/png",
+          "bytes": 3516,
+          "pngMagic": true
+        },
+        {
+          "serial": "87295796",
+          "url": "https://tsdr.uspto.gov/img/87295796/large",
+          "elapsedMs": 483,
+          "status": 200,
+          "contentType": "image/png",
+          "bytes": 2513,
+          "pngMagic": true
+        },
+        {
+          "serial": "85916590",
+          "url": "https://tsdr.uspto.gov/img/85916590/large",
+          "elapsedMs": 1870,
+          "status": 200,
+          "contentType": "image/png",
+          "bytes": 6741,
+          "pngMagic": true
+        },
+        {
+          "serial": "97238896",
+          "url": "https://tsdr.uspto.gov/img/97238896/large",
+          "elapsedMs": 484,
+          "status": 200,
+          "contentType": "image/png",
+          "bytes": 3745,
+          "pngMagic": true
+        },
+        {
+          "serial": "99419660",
+          "url": "https://tsdr.uspto.gov/img/99419660/large",
+          "elapsedMs": 382,
+          "status": 200,
+          "contentType": "image/png",
+          "bytes": 3605,
+          "pngMagic": true
+        },
+        {
+          "serial": "99999999",
+          "url": "https://tsdr.uspto.gov/img/99999999/large",
+          "elapsedMs": 296,
+          "status": 404,
+          "contentType": "text/html;charset=iso-8859-1",
+          "bytes": 471,
+          "pngMagic": false
+        }
+      ],
+      "allReal200Png": true,
+      "unknownSerial404": true
+    },
+    "I_reference_mark_similarity": {
+      "elapsedSeconds": 6.88,
+      "records": 6,
+      "similarity": {
+        "referenceMark": "NIKE MIND",
+        "referenceNiceClasses": [
+          "25"
+        ],
+        "recordsScored": 6,
+        "bands": {
+          "HIGH": 1,
+          "MEDIUM": 5,
+          "LOW": 0
+        },
+        "method": "Jaro-Winkler + Soundex + Nice-class overlap (0-100) — heuristic, not legal advice"
+      },
+      "scores": [
+        {
+          "recordId": "USPTO:99505727",
+          "trademarkName": "NIKE MIND",
+          "niceClasses": [
+            25
+          ],
+          "similarityScore": 100,
+          "similarityBand": "HIGH",
+          "jaroWinkler": 1.0,
+          "phoneticMatch": 1.0,
+          "niceClassOverlap": 1.0
+        },
+        {
+          "recordId": "USPTO:78528586",
+          "trademarkName": "NIKE",
+          "niceClasses": [
+            28
+          ],
+          "similarityScore": 74,
+          "similarityBand": "MEDIUM",
+          "jaroWinkler": 0.9,
+          "phoneticMatch": 1.0,
+          "niceClassOverlap": 0.0
+        },
+        {
+          "recordId": "USPTO:75441991",
+          "trademarkName": "NIKE",
+          "niceClasses": [
+            3
+          ],
+          "similarityScore": 74,
+          "similarityBand": "MEDIUM",
+          "jaroWinkler": 0.9,
+          "phoneticMatch": 1.0,
+          "niceClassOverlap": 0.0
+        },
+        {
+          "recordId": "USPTO:74291743",
+          "trademarkName": "NIKE",
+          "niceClasses": [
+            18
+          ],
+          "similarityScore": 74,
+          "similarityBand": "MEDIUM",
+          "jaroWinkler": 0.9,
+          "phoneticMatch": 1.0,
+          "niceClassOverlap": 0.0
+        },
+        {
+          "recordId": "USPTO:98029846",
+          "trademarkName": "NIKE",
+          "niceClasses": [
+            10,
+            18,
+            21,
+            25,
+            26,
+            27
+          ],
+          "similarityScore": 77,
+          "similarityBand": "MEDIUM",
+          "jaroWinkler": 0.9,
+          "phoneticMatch": 1.0,
+          "niceClassOverlap": 0.16666666666666666
+        },
+        {
+          "recordId": "USPTO:76707023",
+          "trademarkName": "NIKE",
+          "niceClasses": [
+            5
+          ],
+          "similarityScore": 74,
+          "similarityBand": "MEDIUM",
+          "jaroWinkler": 0.9,
+          "phoneticMatch": 1.0,
+          "niceClassOverlap": 0.0
+        }
+      ],
+      "allScored": true
+    },
+    "J_new_filings_baseline_watch": {
+      "elapsedSeconds": 1.22,
+      "input": {
+        "searchTerms": [
+          "NIKE"
+        ],
+        "newFilingsDays": 180,
+        "watchMode": true,
+        "onlyChanges": true,
+        "firstRunMode": "baseline",
+        "stateKey": "live-v3-baseline-state",
+        "maxResultsPerQuery": 5,
+        "includeDetails": false,
+        "requestDelayMs": 350
+      },
+      "resolvedFiledFrom": "2026-06-25",
+      "run1": {
+        "recordsEmitted": 0,
+        "firstRunBaseline": true,
+        "firstRunBaselineSavedCount": 2,
+        "rowsSkippedByFirstRunBaseline": 2,
+        "recordsMatched": 2,
+        "new": 2,
+        "chargeEvents": {},
+        "stateRecordsSaved": 2,
+        "usptoSearchRequests": 1
+      },
+      "run2": {
+        "recordsEmitted": 0,
+        "firstRunBaseline": false,
+        "firstRun": false,
+        "new": 0,
+        "changed": 0,
+        "unchanged": 2,
+        "chargeEvents": {},
+        "usptoSearchRequests": 1
+      }
+    },
+    "K_owner_names_bulk_watchlist": {
+      "elapsedSeconds": 1.03,
+      "records": 4,
+      "searchRequests": 2,
+      "owners": {
+        "watchlist": [
+          "Nike, Inc.",
+          "OpenAI OpCo, LLC"
+        ],
+        "queries": 2,
+        "recordsByOwner": {
+          "Nike, Inc.": 2,
+          "OpenAI OpCo, LLC": 2
+        }
+      },
+      "matchedOwners": [
+        {
+          "recordId": "USPTO:73190217",
+          "trademarkName": "WAFFLE",
+          "matchedOwner": "Nike, Inc.",
+          "searchBy": "owner"
+        },
+        {
+          "recordId": "USPTO:73799044",
+          "trademarkName": "NIKE AIR",
+          "matchedOwner": "Nike, Inc.",
+          "searchBy": "owner"
+        },
+        {
+          "recordId": "USPTO:50027221",
+          "trademarkName": "",
+          "matchedOwner": "OpenAI OpCo, LLC",
+          "searchBy": "owner"
+        },
+        {
+          "recordId": "USPTO:50064513",
+          "trademarkName": "JALAPENO",
+          "matchedOwner": "OpenAI OpCo, LLC",
+          "searchBy": "owner"
+        }
+      ],
+      "bothOwnersPresent": true,
+      "uniqueSerials": true
+    },
+    "L_webhook_notification_mock_sender": {
+      "elapsedSeconds": 0.63,
+      "recordsEmitted": 1,
+      "notification": {
+        "attempted": true,
+        "sent": true,
+        "skipped": false,
+        "statusCode": 200,
+        "error": null,
+        "event": "trademark-run",
+        "payloadKind": "slack",
+        "changesCount": 1,
+        "newCount": 1,
+        "changedCount": 0,
+        "deadlinesIncluded": 0
+      },
+      "captured": [
+        {
+          "url": "https://hooks.slack.com/services",
+          "payload": {
+            "text": ":shield: *Trademark Intelligence — trademark-run*\n1 row(s) emitted · 1 new · 0 changed\n_Public register data — not legal advice._"
+          },
+          "externalPost": false
+        }
+      ],
+      "externalPost": false,
+      "urlRedactedInSummary": true,
+      "urlNotInSummaryJson": true
+    }
+  },
+  "finishedAt": "2026-12-22T12:50:44.879366+00:00"
+}

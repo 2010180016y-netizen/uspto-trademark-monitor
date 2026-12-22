@@ -1,0 +1,14 @@
+{
+  "ownerNames": ["Your Company, Inc."],
+  "statusFilter": "live",
+  "includeDetails": true,
+  "watchMode": true,
+  "onlyChanges": true,
+  "firstRunMode": "baseline",
+  "sortBy": "newest",
+  "maxResultsPerQuery": 200,
+  "stateKey": "my-portfolio-watch",
+  "notifyWebhookUrl": "https://hooks.slack.com/services/REPLACE_WITH_YOUR_WEBHOOK_PATH",
+  "notifyOnlyOnChanges": true,
+  "notifyIncludeDeadlines": true
+}

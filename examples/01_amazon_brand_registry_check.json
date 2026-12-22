@@ -1,0 +1,12 @@
+{
+  "searchTerms": ["BRANDNAME"],
+  "searchBy": "wordmark",
+  "wordmarkMatch": "contains",
+  "statusFilter": "all",
+  "niceClasses": ["18", "25", "28"],
+  "clearanceMode": true,
+  "includeClearRows": true,
+  "referenceMark": "BRANDNAME",
+  "maxResultsPerQuery": 50,
+  "includeDetails": true
+}

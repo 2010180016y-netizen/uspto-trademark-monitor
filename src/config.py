@@ -10,7 +10,7 @@ import os
 from typing import Any, Mapping
 
 ACTOR_NAME = "trademark-intelligence"
-ACTOR_VERSION = "2.0.0"
+ACTOR_VERSION = "3.0.0"
 
 # --------------------------------------------------------------------------- #
 # User-Agent (courteous, identifiable). No browser spoofing: both USPTO and
@@ -41,6 +41,9 @@ USPTO_CASE_URL = (
     "&caseType=DEFAULT&searchType=statusSearch"
 )
 USPTO_UI_URL = "https://tmsearch.uspto.gov/search/search-results/{serial}"
+# Public TSDR mark drawing endpoint (keyless). Verified live 2026-12-22: HTTP 200
+# image/png for 6/6 real serials (live and dead marks), 404 for unknown serials.
+USPTO_MARK_IMAGE_URL = "https://tsdr.uspto.gov/img/{serial}/large"
 USPTO_MAX_RESULT_WINDOW = 10_000  # Elasticsearch from+size ceiling observed on tmsearch
 USPTO_MAX_PAGE_SIZE = 100  # tested: size=100 returns 100 hits (~265 KB)
 USPTO_DEFAULT_DELAY_MS = 350  # polite pacing measured safe in burst test
@@ -173,6 +176,39 @@ CLEARANCE_DISCLAIMER = (
     "USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: "
     "United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API."
 )
+
+# --------------------------------------------------------------------------- #
+# Similarity scoring (v3 — referenceMark / clearance topConflicts)
+# --------------------------------------------------------------------------- #
+# Composite score 0-100 = weighted mean of the components that are available:
+#   Jaro-Winkler on the normalised mark text (0-1) · Soundex phonetic match (0/1) ·
+#   Nice-class overlap Jaccard (0-1). Weights are re-normalised when a component
+#   is unavailable (e.g. no reference classes, or a non-Latin mark has no Soundex).
+SIMILARITY_WEIGHTS = {"jaroWinkler": 0.60, "phonetic": 0.20, "niceClass": 0.20}
+SIMILARITY_BANDS = (("HIGH", 85), ("MEDIUM", 65))  # score >= 85 HIGH, >= 65 MEDIUM, else LOW
+
+# --------------------------------------------------------------------------- #
+# v3 — new-filing feed, first-run baseline, owner watchlist, notifications
+# --------------------------------------------------------------------------- #
+NEW_FILINGS_DAYS_MAX = 365
+FIRST_RUN_MODES = ("emitAll", "baseline")
+OWNER_NAMES_MAX = 100
+
+# Webhook notifications (Slack incoming webhook or generic JSON POST).
+NOTIFY_TIMEOUT_S = 10.0
+NOTIFY_MAX_DEADLINES = 10
+NOTIFY_SLACK_HOSTS = {"hooks.slack.com"}
+# Risk flags that make an emitted record an "upcoming deadline" for the digest.
+NOTIFY_DEADLINE_FLAGS = {
+    "RENEWAL_DUE_SOON",
+    "RENEWAL_OVERDUE",
+    "MAINTENANCE_OVERDUE",
+    "EXPIRY_SOON",
+    "RESPONSE_DUE",
+    "OFFICE_ACTION",
+    "OPPOSITION_PENDING",
+    "OPPOSITION_WINDOW_OPEN",
+}
 
 # --------------------------------------------------------------------------- #
 # Storage / events

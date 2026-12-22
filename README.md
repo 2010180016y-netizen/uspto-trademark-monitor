@@ -2,6 +2,8 @@
 
 **Monitor** US trademarks without a login or API key: a **renewal, Section 8/15 and office-action deadline watchtower** on top of the public service behind USPTO's own Trademark Search site and the official TSDR status record. Every run returns one flat schema with **normalized status groups, date-aware risk flags, renewal/maintenance deadlines and a snapshot fingerprint for scheduled change watch** — add `watchMode: true` and a daily schedule and you only see what is **new or changed** since yesterday. Turn on **clearance mode** and each search term also gets a one-row **CLEAR / CONFLICT / DEAD_ONLY / REVIEW** screening verdict. AI agents can call it as a tool through the **Apify MCP server** (`## MCP usage` below).
 
+**v3.0.0 adds:** reference-mark **similarity scoring** (`referenceMark` → `similarityScore` 0–100, Jaro-Winkler + Soundex + Nice-class overlap), a **new-filings feed** (`newFilingsDays`) with a **first-run baseline** (`firstRunMode: "baseline"`) so a fresh watch does not start with a charge spike, built-in **Slack / webhook notifications** (`notifyWebhookUrl`), a **bulk owner portfolio watchlist** (`ownerNames[]`), **USPTO mark image URLs** (`markImageUrl`), and four vertical **Quick Start presets**.
+
 European Union trademarks can be added through the **official EUIPO Trademark Search API — Beta (bring your own free official API key)**. **TMview is not supported.**
 
 Built for trademark attorneys and paralegals, brand-protection teams, Amazon Brand Registry sellers, IP researchers, and AI agents that need structured, citable register data.
@@ -17,8 +19,13 @@ A one-off search is free on the USPTO website. What the free site cannot do is *
 * **Deadlines before they bite** — `renewalDate`, `maintenanceDeadlineWithoutFee`, `maintenanceDeadlineWithFee`, `nextFormToFile` and the `RENEWAL_DUE_SOON` / `RENEWAL_OVERDUE` / `MAINTENANCE_OVERDUE` / `EXPIRY_SOON` risk flags, all with a dated `riskNotes` entry.
 * **Office action, opposition and suspension signals** — `OFFICE_ACTION`, `SUSPENDED`, `RESPONSE_DUE`, `OPPOSITION_PENDING`, `PROCEEDING_PENDING` (active TTAB proceedings only), `CANCELLATION_PENDING`, `APPEAL_PENDING`.
 * **What changed since yesterday** — `watchMode` + `onlyChanges` compares the run with the stored snapshot and labels each record `NEW` / `CHANGED` / `UNCHANGED` with `changedFields` and `previousStatusGroup`. Changed records are billed at half price (`trademark-changed`, $3 / 1K).
-* **One-row clearance screening** — `clearanceMode` adds a per-term `CLEAR` / `CONFLICT` / `DEAD_ONLY` / `REVIEW` verdict row with match counts and the top conflicts.
-* **Four ready-made dataset views** — **Trademarks overview**, **Renewals & deadlines**, **Watch changes** and **Clearance Summary**.
+* **One-row clearance screening** — `clearanceMode` adds a per-term `CLEAR` / `CONFLICT` / `DEAD_ONLY` / `REVIEW` verdict row with match counts and the top conflicts (each conflict now also carries a 0–100 `similarityScore`).
+* **Look-alike ranking (v3)** — set `referenceMark` (and optional `referenceNiceClasses`) and every matched mark gets `similarityScore` (0–100) and `similarityBand` (`HIGH` / `MEDIUM` / `LOW`) from Jaro-Winkler text similarity, Soundex phonetic match and Nice-class overlap.
+* **New-filings feed & first-run baseline (v3)** — `newFilingsDays: 30` follows the newest filings automatically, and `firstRunMode: "baseline"` saves the first snapshot without emitting or charging a single row.
+* **Slack / webhook alerts (v3)** — `notifyWebhookUrl` POSTs a Slack message or structured JSON digest (NEW/CHANGED counts + upcoming deadlines) after the run.
+* **Bulk owner watchlist (v3)** — `ownerNames[]` audits your portfolio and competitor brands in one run; each record carries `matchedOwner`.
+* **Mark images (v3)** — `markImageUrl` links the public USPTO TSDR mark drawing image (HTTP 200 image/png, keyless).
+* **Five ready-made dataset views** — **Trademarks overview**, **Renewals & deadlines**, **Watch changes**, **Clearance Summary** and **Similarity ranking**.
 
 ---
 
@@ -37,11 +44,13 @@ One dataset row per trademark, with:
 | Prosecution | `prosecutionSummary` (last event, counts), optional full `prosecutionHistory`, TTAB `proceedings` (active + total counts), `proceedingsCount`, `proceedingsTotal` |
 | Signals | **`riskFlags`**, `riskNotes` (each flag with reason and date), `riskLevel` (HIGH / MEDIUM / LOW / NONE) |
 | Monitoring | `changeType` (NEW / CHANGED / UNCHANGED), `changedFields`, `previousStatusGroup`, `fingerprint` |
+| Watchlist & similarity (v3) | `matchedOwner` (owner watchlist attribution), `similarityScore` / `similarityBand` / `similarityDetail` (only when `referenceMark` is set) |
+| Image (v3) | `markImageUrl` (USPTO TSDR mark drawing image; null for EUIPO) |
 | Provenance | `sourceUrl` (official record), `uiUrl`, `dataSources`, `detailEnriched`, `searchTerm`, `searchBy`, `scrapedAt`, `disclaimer` |
 
 Clearance mode adds one extra row per search term (`recordType: "clearance-summary"`) — see [Clearance mode](#clearance-mode--one-verdict-row-per-search-term).
 
-Four ready-made dataset views: **Trademarks overview**, **Renewals & deadlines**, **Watch changes**, and **Clearance Summary** (the clearance verdict rows).
+Five ready-made dataset views: **Trademarks overview**, **Renewals & deadlines**, **Watch changes**, **Clearance Summary** (the clearance verdict rows) and **Similarity ranking** (records ordered by `similarityScore`).
 
 ### Normalized status groups
 
@@ -82,7 +91,7 @@ Set `clearanceMode: true` and the Actor adds **one `clearance-summary` row per s
 | `DEAD_ONLY` | Marks exist but **all of them are dead** (abandoned, cancelled, expired, refused, withdrawn…) — historical only. Leave `statusFilter: "all"` (the default) so dead marks can be recognised. |
 | `REVIEW` | Live candidates exist but only as **weak or other-field matches** (substring inside a word, owner/goods search hit) — a human should look. |
 
-Every summary row carries: `verdict`, `verdictReason`, `liveMatchesCount`, `deadMatchesCount`, `exactMatchesCount`, `exactLiveMatchesCount`, `strongSimilarLiveCount`, `weakSimilarLiveCount`, `cautionFlagCount`, `pendingLiveMatchesCount`, `totalMatchesCount`, **`topConflicts`** (up to 5 — `recordId`, `serialNumber`, `trademarkName`, `statusGroup`, `statusDescription`, `statusLive`, `niceClasses`, `filingDate`, `riskFlags`, `riskLevel`, `similarity`, `sourceUrl`) and a `disclaimer` (**not legal advice**).
+Every summary row carries: `verdict`, `verdictReason`, `liveMatchesCount`, `deadMatchesCount`, `exactMatchesCount`, `exactLiveMatchesCount`, `strongSimilarLiveCount`, `weakSimilarLiveCount`, `cautionFlagCount`, `pendingLiveMatchesCount`, `totalMatchesCount`, **`topConflicts`** (up to 5 — `recordId`, `serialNumber`, `trademarkName`, `statusGroup`, `statusDescription`, `statusLive`, `niceClasses`, `filingDate`, `riskFlags`, `riskLevel`, `similarity`, **`similarityScore`** (0–100 term-vs-mark), **`similarityBand`**, `sourceUrl`) and a `disclaimer` (**not legal advice**).
 
 The similarity test is a transparent keyword heuristic on the mark text — **not** a likelihood-of-confusion analysis and **not legal advice**. Have a trademark attorney review before filing or launching.
 
@@ -94,6 +103,91 @@ The similarity test is a transparent keyword heuristic on the mark text — **no
   "maxResultsPerQuery": 5
 }
 ```
+
+---
+
+## v3.0.0 features — similarity, new-filings feed, baseline, webhook, owner watchlist, mark images
+
+### Similarity scoring — `referenceMark`
+
+Give a `referenceMark` (your brand or a candidate name) and every matched trademark row is annotated with:
+
+| Field | Meaning |
+|---|---|
+| `similarityScore` | **0–100** composite: weighted mean of Jaro-Winkler text similarity (60%), Soundex phonetic match (20%) and Nice-class overlap (20%); weights are re-normalised when a component is unavailable (e.g. no reference classes, or a non-Latin mark with no Soundex). |
+| `similarityBand` | `HIGH` (≥ 85), `MEDIUM` (≥ 65), `LOW` (< 65). |
+| `similarityDetail` | `jaroWinkler` (0–1), `phoneticMatch` (`true`/`false`/`null`), `soundexReference`, `soundexCandidate`, `niceClassOverlap` (0–1/`null`), `normalizedReference`, `normalizedCandidate`. |
+
+`referenceNiceClasses` sets the reference Nice classes for the overlap component; when it is empty the `niceClasses` filter is reused. The search contract (`contains` / `exact` / `starts_with`, status, class and date filters) is **unchanged** — similarity is a post-scoring step on the returned rows. In clearance mode every `topConflicts` entry also carries `similarityScore` / `similarityBand` between the search term and the mark name. Open the **Similarity ranking** view to sort by score.
+
+```json
+{
+  "searchTerms": ["NIKE"],
+  "searchBy": "wordmark",
+  "referenceMark": "NIKE MIND",
+  "referenceNiceClasses": ["25"],
+  "maxResultsPerQuery": 20,
+  "includeDetails": false
+}
+```
+
+> The score is a transparent text heuristic (Jaro-Winkler + Soundex + Nice overlap) — **not** a likelihood-of-confusion analysis and **not legal advice**. Soundex applies to Latin-script wordmarks only.
+
+### New-filings feed — `newFilingsDays`
+
+Set `newFilingsDays` (1–365) instead of a fixed `filedFrom`: every run computes `filedFrom = today (UTC) − N days`, so a scheduled watch always follows the newest filings. An explicit `filedFrom` always wins. Applies to USPTO and EUIPO.
+
+```json
+{
+  "searchTerms": ["OPENAI"],
+  "newFilingsDays": 7,
+  "statusFilter": "live",
+  "watchMode": true,
+  "onlyChanges": true,
+  "firstRunMode": "baseline",
+  "sortBy": "newest",
+  "maxResultsPerQuery": 100
+}
+```
+
+### First-run baseline — `firstRunMode`
+
+`firstRunMode` (`emitAll` | `baseline`, default `emitAll`) controls the first `watchMode` run when no previous snapshot exists under `stateKey`:
+
+* `emitAll` — previous behaviour: the first run labels every record `NEW`, emits them and bills them.
+* `baseline` — the first run **only saves the snapshot** and emits/charges **0 rows**. `RUN_SUMMARY.firstRunBaseline` is `true`, `firstRunBaselineSavedCount` reports how many records were saved (also `counts.rowsSkippedByFirstRunBaseline`), and a warning explains it. The next run diffs against that baseline and emits only `NEW` / `CHANGED` rows.
+
+### Slack / webhook notifications — `notifyWebhookUrl`
+
+After the rows are emitted, one HTTPS `POST` is sent to `notifyWebhookUrl`:
+
+* **Slack incoming webhook** (`hooks.slack.com`) → `{"text": "..."}` with NEW/CHANGED counts and the deadline lines.
+* **Any other public HTTPS endpoint** → structured JSON: `event` (`trademark-watch` | `trademark-run`), `runSummary`, `changesCount`, `newCount`, `changedCount`, `upcomingDeadlines` (top 10 deadline-bearing rows: `recordId`, `office`, `trademarkName`, `statusGroup`, `ownerNames`, `renewalDate`, `maintenanceDeadlineWithoutFee`, `maintenanceDeadlineWithFee`, `expiryDate`, `riskFlags`, `riskLevel`, `sourceUrl`).
+
+| Input | Default | Meaning |
+|---|---|---|
+| `notifyWebhookUrl` | – | HTTPS URL only. `http`, `file`, `localhost`, `*.local` / `*.internal` and private / loopback / link-local IPs are rejected (SSRF guard); redirects are not followed. |
+| `notifyOnlyOnChanges` | `true` | Skip the notification when the run has 0 NEW / CHANGED records. |
+| `notifyIncludeDeadlines` | `true` | Include up to 10 deadline-bearing rows (`RENEWAL_DUE_SOON`, `RENEWAL_OVERDUE`, `MAINTENANCE_OVERDUE`, `EXPIRY_SOON`, `RESPONSE_DUE`, `OFFICE_ACTION`, `OPPOSITION_PENDING`, `OPPOSITION_WINDOW_OPEN`). |
+
+Timeout is 10 seconds with no retries. A failed notification is recorded in `RUN_SUMMARY.notification` (and a warning) and **never fails the run**. The URL is a bearer secret: it is redacted in `RUN_SUMMARY.input` and never echoed in `notification`.
+
+### Bulk owner portfolio watchlist — `ownerNames[]`
+
+`ownerNames` takes one or more owner / applicant names (your own portfolio and competitor brands) and queries each in the owner field in one run. The single `ownerName` field is merged into the list with duplicates removed. Results are de-duplicated by serial / application number across owners, and every record matched by an owner query carries **`matchedOwner`**. Works with `watchMode` + `stateKey`; `RUN_SUMMARY.owners` lists `watchlist`, `queries` and `recordsByOwner`. Combine `ownerNames` with `searchTerms` if you also want wordmark searches in the same run.
+
+```json
+{
+  "ownerNames": ["Nike, Inc.", "OpenAI OpCo, LLC"],
+  "statusFilter": "live",
+  "maxResultsPerQuery": 50,
+  "includeDetails": true
+}
+```
+
+### Mark image URL — `markImageUrl`
+
+Every USPTO record now carries `markImageUrl` = `https://tsdr.uspto.gov/img/<serialNumber>/large` — the public, keyless TSDR mark drawing endpoint (verified live 2026-12-22: HTTP 200 `image/png` for live and dead marks; HTTP 404 when USPTO publishes no image for the serial). It is a plain URL (no extra request during the run); `null` for EUIPO records.
 
 ---
 
@@ -187,6 +281,99 @@ Without credentials the Actor still runs USPTO only and notes `EUIPO requested b
 
 ---
 
+## Vertical quick-start presets (v3) — copy, paste, run
+
+Ready-to-paste inputs for the four jobs buyers actually bring; the same files live in [`examples/`](./examples).
+
+### 1) Amazon Brand Registry check (is my brand name usable in my product classes?)
+
+One clearance verdict per candidate name across the classes your products sit in, plus look-alike scores against your reference mark.
+
+```json
+{
+  "searchTerms": ["BRANDNAME"],
+  "searchBy": "wordmark",
+  "wordmarkMatch": "contains",
+  "statusFilter": "all",
+  "niceClasses": ["18", "25", "28"],
+  "clearanceMode": true,
+  "includeClearRows": true,
+  "referenceMark": "BRANDNAME",
+  "maxResultsPerQuery": 50,
+  "includeDetails": true
+}
+```
+
+Read the **Clearance Summary** view (`verdict`: `CLEAR` / `CONFLICT` / `DEAD_ONLY` / `REVIEW`) and the `topConflicts[].similarityScore`. File: [`examples/01_amazon_brand_registry_check.json`](./examples/01_amazon_brand_registry_check.json).
+
+### 2) Etsy / KDP product-name clearance (batch of candidate titles)
+
+Screen many book or product titles in one run — fast (no detail calls), one row per term, `CLEAR` rows kept so the batch stays complete.
+
+```json
+{
+  "searchTerms": ["COZY CROCHET GUIDE", "PIXEL SUDOKU BOOK", "TINY GARDEN PLANNER"],
+  "searchBy": "wordmark",
+  "wordmarkMatch": "contains",
+  "statusFilter": "all",
+  "niceClasses": ["9", "16", "41"],
+  "clearanceMode": true,
+  "includeClearRows": true,
+  "includeDetails": false,
+  "maxResultsPerQuery": 20
+}
+```
+
+File: [`examples/02_etsy_kdp_product_name_clearance.json`](./examples/02_etsy_kdp_product_name_clearance.json).
+
+### 3) US portfolio renewal & office-action watchtower (daily scheduled watch)
+
+Watch your own portfolio: deadlines, office actions and status changes. The first run stores a baseline at $0; later runs emit only what changed, and Slack gets the digest with upcoming deadlines.
+
+```json
+{
+  "ownerNames": ["Your Company, Inc."],
+  "statusFilter": "live",
+  "includeDetails": true,
+  "watchMode": true,
+  "onlyChanges": true,
+  "firstRunMode": "baseline",
+  "sortBy": "newest",
+  "maxResultsPerQuery": 200,
+  "stateKey": "my-portfolio-watch",
+  "notifyWebhookUrl": "https://hooks.slack.com/services/REPLACE_WITH_YOUR_WEBHOOK_PATH",
+  "notifyOnlyOnChanges": true,
+  "notifyIncludeDeadlines": true
+}
+```
+
+Read the **Renewals & deadlines** and **Watch changes** views and `riskFlags` (`RENEWAL_DUE_SOON`, `OFFICE_ACTION`, `RESPONSE_DUE`, `OPPOSITION_PENDING`, …). File: [`examples/03_us_portfolio_renewal_office_action_tower.json`](./examples/03_us_portfolio_renewal_office_action_tower.json).
+
+### 4) Small IP firm competitor watchlist (bulk owners, newest filings)
+
+One scheduled run monitors several competitor owners and only the last 30 days of filings; each record carries `matchedOwner` so the report can be split per brand.
+
+```json
+{
+  "ownerNames": ["Competitor One, Inc.", "Competitor Two LLC", "Rival Brands GmbH"],
+  "statusFilter": "live",
+  "newFilingsDays": 30,
+  "watchMode": true,
+  "onlyChanges": true,
+  "firstRunMode": "baseline",
+  "sortBy": "newest",
+  "maxResultsPerQuery": 100,
+  "stateKey": "competitor-watchlist",
+  "notifyWebhookUrl": "https://alerts.example.com/trademark-webhook",
+  "notifyOnlyOnChanges": true,
+  "notifyIncludeDeadlines": true
+}
+```
+
+File: [`examples/04_small_ip_firm_competitor_watchlist.json`](./examples/04_small_ip_firm_competitor_watchlist.json). The combined v3 watch + webhook input is [`sample_v3_watch_webhook.json`](./sample_v3_watch_webhook.json).
+
+---
+
 ## MCP usage
 
 This Actor works as a tool for AI agents (Claude, Cursor, VS Code, any MCP client) through the **Apify MCP server** — no custom server to deploy. Every Actor you name in the `tools` parameter becomes its own MCP tool (`{username}--{actor-name}`), so an agent can run a watch or clearance check and read the structured rows back.
@@ -227,6 +414,8 @@ Replace `YOUR_APIFY_USERNAME` with the Store username and `<YOUR_APIFY_TOKEN>` w
 - *"Watch NIKE in Nice class 25 daily and tell me if anything changed in status."* → the agent calls the tool with `searchTerms: ["NIKE"]`, `niceClasses: ["25"]`, `watchMode: true`, `onlyChanges: true` and summarises `changeType` / `changedFields`.
 - *"Is the name OPENAI free in class 9? Give me a CLEAR/CONFLICT row."* → `clearanceMode: true`, `wordmarkMatch: "exact"`, `niceClasses: ["9"]`, `statusFilter: "all"`; read the `clearance-summary` row (`verdict`, `topConflicts`).
 - *"Which of my Openai marks have a renewal or office-action deadline soon?"* → search by owner, then read the `Renewals & deadlines` view / `riskFlags` (`RENEWAL_DUE_SOON`, `OFFICE_ACTION`, `RESPONSE_DUE`).
+- *"How close is my name NIKE MIND to existing marks in class 25?"* → `searchTerms: ["NIKE"]`, `referenceMark: "NIKE MIND"`, `referenceNiceClasses: ["25"]`; read `similarityScore` / `similarityBand` (Similarity ranking view).
+- *"What did my competitors file in the last 30 days?"* → `ownerNames: ["Competitor One, Inc.", "Competitor Two LLC"]`, `newFilingsDays: 30`, `watchMode: true`, `firstRunMode: "baseline"`.
 
 Every row carries `sourceUrl`, `dataSources`, `scrapedAt` and `disclaimer` so the agent can cite the official record and say *not legal advice*.
 
@@ -241,9 +430,12 @@ Every row carries `sourceUrl`, `dataSources`, `scrapedAt` and `disclaimer` so th
 | `wordmarkMatch` | `contains` \| `exact` \| `starts_with` | `contains` | Wordmark matching mode. |
 | `serialNumbers` | string[] | – | USPTO 8-digit serial numbers (exact lookup). |
 | `registrationNumbers` | string[] | – | USPTO registration numbers (exact lookup). |
+| `ownerName` | string | – | Single owner / applicant name to watch (merged with `ownerNames[]`). |
+| `ownerNames` | string[] | – | Bulk owner portfolio watchlist (up to 100 owners); queried in the owner field, de-duplicated by serial / application number, attributed via `matchedOwner`. |
 | `niceClasses` | string[] | – | Nice classes 1–45. |
 | `statusFilter` | `all` \| `live` \| `registered` \| `pending` \| `dead` | `all` | Status filter (keep `all` in clearance mode to see dead-only marks). |
 | `filedFrom`, `filedTo` | YYYY-MM-DD | – | Filing/application date range. |
+| `newFilingsDays` | int 1–365 | – | Auto-sets `filedFrom` = today (UTC) − N days (explicit `filedFrom` wins). |
 | `offices` | `USPTO`, `EUIPO` | `["USPTO"]` | Which registers to search. EUIPO is Beta and needs your own free official API key. |
 | `maxResultsPerQuery` | int 1–2000 | `20` | Cost ceiling per term (one PPE charge per emitted record). Lowered from 50 in v2. USPTO exposes at most 10,000 results per query. |
 | `includeDetails` | bool | `true` | Fetch the detail record (TM5 status, maintenance, prosecution summary, proceedings / EUIPO goods & services). |
@@ -253,9 +445,15 @@ Every row carries `sourceUrl`, `dataSources`, `scrapedAt` and `disclaimer` so th
 | `watchMode` | bool | `false` | Compare with the previous run (NEW / CHANGED / UNCHANGED). |
 | `onlyChanges` | bool | `false` | Emit only NEW / CHANGED records (watch mode). |
 | `stateKey` | string | `trademark-watch-state` | Key-value store record that keeps the snapshot. |
+| `firstRunMode` | `emitAll` \| `baseline` | `emitAll` | Watch mode first run: emit everything (`emitAll`) or only save the snapshot with 0 emitted / 0 charged rows (`baseline`). |
 | `clearanceMode` | bool | `false` | Add one `clearance-summary` verdict row per search term (CLEAR / CONFLICT / DEAD_ONLY / REVIEW). |
 | `includeClearRows` | bool | `true` | In clearance mode, still write a verdict row for terms with no matches (verdict `CLEAR`). |
-| `freeTierMaxResults` | int 1–200 | `15` | Row cap applied automatically when the Apify platform reports a free-plan user (`APIFY_IS_AT_HOME=1`, `APIFY_USER_IS_PAYING != 1`). |
+| `referenceMark` | string | – | Score every matched mark against this reference (Jaro-Winkler + Soundex + Nice overlap → `similarityScore` 0–100, `similarityBand`). |
+| `referenceNiceClasses` | string[] | `niceClasses` | Reference Nice classes for the similarity overlap (empty = reuse `niceClasses`). |
+| `notifyWebhookUrl` | string (https) | – | Slack incoming webhook or generic HTTPS webhook POSTed after the run (SSRF-guarded, 10 s timeout, never fails the run). |
+| `notifyOnlyOnChanges` | bool | `true` | Send the notification only when the run has NEW / CHANGED rows. |
+| `notifyIncludeDeadlines` | bool | `true` | Include up to 10 deadline-bearing rows in the notification. |
+| `freeTierMaxResults` | int 1–200 | `15` | Row cap applied automatically when the Apify platform reports a free-plan user (`APIFY_IS_AT_HOME=1`, `APIFY_USER_IS_PAYING!=1`). |
 | `euipoClientId`, `euipoClientSecret` | string | – | Your free EUIPO App credentials (Beta). |
 | `euipoEnvironment` | `production` \| `sandbox` | `production` | EUIPO API environment. |
 | `euipoNumbers` | string[] | – | EUIPO application numbers (exact lookup, requires credentials). |
@@ -332,11 +530,31 @@ Every row carries `sourceUrl`, `dataSources`, `scrapedAt` and `disclaimer` so th
   "riskLevel": "LOW",
   "detailEnriched": true,
   "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=99505727&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch",
+  "markImageUrl": "https://tsdr.uspto.gov/img/99505727/large",
   "dataSources": ["USPTO Trademark Search (tmsearch.uspto.gov)", "USPTO TSDR detail (tsdr-api)"],
   "searchTerm": "NIKE",
   "searchBy": "wordmark",
+  "matchedOwner": null,
   "scrapedAt": "2026-12-22T08:35:08Z",
   "disclaimer": "Public register data for information and research only — not legal advice. ..."
+}
+```
+
+With `referenceMark` set, the same record also carries (example: `referenceMark: "NIKE MIND"`, `referenceNiceClasses: ["25"]`):
+
+```json
+{
+  "similarityScore": 100,
+  "similarityBand": "HIGH",
+  "similarityDetail": {
+    "jaroWinkler": 1.0,
+    "phoneticMatch": 1.0,
+    "niceClassOverlap": 1.0,
+    "soundexReference": "N200",
+    "soundexCandidate": "N200",
+    "normalizedReference": "NIKEMIND",
+    "normalizedCandidate": "NIKEMIND"
+  }
 }
 ```
 
@@ -365,6 +583,8 @@ A clearance verdict row looks like this (fields from the `Clearance Summary` vie
       "riskFlags": ["REGISTERED_ACTIVE"],
       "riskLevel": "LOW",
       "similarity": "strong",
+      "similarityScore": 94,
+      "similarityBand": "HIGH",
       "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=..."
     }
   ],
@@ -372,7 +592,7 @@ A clearance verdict row looks like this (fields from the `Clearance Summary` vie
 }
 ```
 
-A full 12-record sample is in [`sample_output.json`](./sample_output.json) (5 NIKE + 5 OPENAI wordmark results + 2 serial lookups, collected live on 2026-12-22). The live clearance run (NIKE → `CONFLICT`, `ZXQVK9921TEST` → `CLEAR`) is in [`sample_clearance_output.json`](./sample_clearance_output.json).
+A full 12-record sample is in [`sample_output.json`](./sample_output.json) (5 NIKE + 5 OPENAI wordmark results + 2 serial lookups, collected live on 2026-12-22). The live clearance run (NIKE → `CONFLICT`, `ZXQVK9921TEST` → `CLEAR`) is in [`sample_clearance_output.json`](./sample_clearance_output.json). v3 live samples (referenceMark similarity scoring, ownerNames[] multi‑owner watch, markImageUrl probes, baseline first run) are in `sample_v3_similarity_output.json`, `sample_v3_owner_watch.json` and `validation_report_v3.json`.
 
 ---
 
@@ -398,6 +618,8 @@ Pay-per-event (`.actor/pricing.json`):
 
 **Charging policy for clearance verdicts:** a `clearance-summary` row is an ordinary dataset row billed once as `trademark-record` ($0.006). There is no separate event and no hidden fee for the verdict calculation; a `CLEAR` row is billed like any other row (turn `includeClearRows` off if you don't want them). `trademark-changed` applies only to `CHANGED` watch records — `NEW` records and non-watch lookups are billed as `trademark-record`.
 
+**v3 notes:** similarity scoring (`referenceMark`), owner watchlist attribution, `markImageUrl` and notifications add **no charge**. A `firstRunMode: "baseline"` first run emits 0 rows, so it is billed **$0** (start event only); notification POSTs are free and a failed notification never fails the run.
+
 Example: 100 wordmark matches with details = 100 × $0.006 = **$0.60** + start event. A daily watch run where 2 marks changed = 2 × $0.003 = **$0.006**.
 
 ### Free-plan cap
@@ -415,6 +637,10 @@ Apify does not pay developers for runs started by users on the free plan (`profi
 * **EUIPO is Beta (bring your own free official API key)** — the official EUIPO API is free but requires your own Client ID/Secret and an approved subscription; it does not offer a goods-and-services text search (that mode is USPTO-only), and applicant names are withheld by EUIPO until the filing fee is paid. The EUIPO path is implemented against the published OpenAPI 1.1.0 spec but was not executed against a live EUIPO subscription in this build (no credentials were available). **TMview is not supported** — we do not scrape EUIPO eSearch (its legal notice reserves TDM rights).
 * **Detail enrichment** — `includeDetails` makes one extra request per record (USPTO TSDR detail); it is the slow part of a large run. Turn it off for fast bulk screening.
 * **Data provenance** — every record carries `dataSources`, `sourceUrl`, `scrapedAt` and `disclaimer`.
+* **Similarity score is a heuristic (v3)** — `similarityScore` is a weighted text score (Jaro-Winkler 60% · Soundex 20% · Nice-class overlap 20%, re-normalised when a component is unavailable). Soundex works on Latin-script wordmarks only (non-Latin marks are scored on text + classes). It is **not** a likelihood-of-confusion analysis and **not legal advice**.
+* **Mark image URL (v3)** — `markImageUrl` points to the public USPTO TSDR image endpoint (`https://tsdr.uspto.gov/img/<serial>/large`), verified HTTP 200 `image/png` on 2026-12-22; USPTO returns 404 when a serial has no published image (for example some Madrid-based records) and the URL is not fetched during the run. EUIPO records have `null`.
+* **Webhook notifications (v3)** — HTTPS only, public hostnames only (localhost, `*.local` / `*.internal`, private / loopback / link-local / reserved IP literals and embedded credentials are rejected before any network call), 10 s timeout, no retries, redirects not followed. Hostname-level filtering only: DNS rebinding is not defended against. The URL is a bearer secret and is redacted from `RUN_SUMMARY`.
+* **First-run baseline (v3)** — `firstRunMode: "baseline"` requires `watchMode: true` (ignored with a warning otherwise) and a key-value store snapshot; the first run saves the snapshot and emits 0 rows, later runs emit only NEW / CHANGED rows.
 
 ---
 
@@ -441,7 +667,8 @@ Apify does not pay developers for runs started by users on the free plan (`profi
 ```bash
 pip install -r requirements.txt
 python -m pytest tests -q                       # unit tests (no network needed)
-python -m tests.run_live_validation              # live USPTO run → sample_output.json, sample_clearance_output.json, validation_report.json
+python -m tests.run_live_validation              # v2 live USPTO run → sample_output.json, sample_clearance_output.json, validation_report.json
+python -m tests.run_live_validation_v3           # v3 live USPTO run → sample_v3_*.json, validation_report_v3.json
 python3 scripts/make_icon.py                     # re-render .actor/icon.png + icon.svg (512x512)
 
 # Run the Actor locally with Apify's local storage
@@ -466,12 +693,15 @@ src/
   queries.py       Elasticsearch query builder + EUIPO RSQL builder
   normalize.py     normalization, status groups, risk flags (USPTO + EUIPO)
   clearance.py     clearance verdict rows (CLEAR / CONFLICT / DEAD_ONLY / REVIEW)
+  similarity.py    reference-mark similarity scoring (Jaro-Winkler · Soundex · Nice overlap)
+  notify.py        Slack / webhook notifications (SSRF guard, payload builder, single POST)
   billing.py       pay-per-event routing (trademark-record / trademark-changed)
   snapshot.py      watch-mode diff (NEW / CHANGED / UNCHANGED, state pruning)
-  pipeline.py      orchestration (input validation → plan cap → search → detail → normalize → clearance → diff → push)
+  pipeline.py      orchestration (input validation → plan cap → search → detail → normalize → similarity → clearance → diff → push → notify)
   main.py          Apify Actor entry point
 scripts/
   make_icon.py     512x512 icon renderer (Pillow 4x supersampling + SVG source)
+examples/          v3 vertical Quick Start presets (Amazon Brand Registry, Etsy/KDP, portfolio tower, IP-firm competitor watchlist)
 tests/             unit tests + fixtures (real USPTO responses captured 2026-12-22)
 docs/              LISTING_GUIDE.md (Store listing copy, SEO, pricing) and
                    PRELAUNCH_CHECKLIST.md (data-source review, validation, publish steps)

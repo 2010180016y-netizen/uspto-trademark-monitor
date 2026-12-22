@@ -1,0 +1,514 @@
+[
+  {
+    "recordType": "trademark",
+    "office": "USPTO",
+    "recordId": "USPTO:73190217",
+    "snapshotKey": "USPTO:73190217",
+    "trademarkName": "WAFFLE",
+    "statusGroup": "REGISTERED",
+    "statusLive": true,
+    "statusCode": "800",
+    "statusDetail": null,
+    "statusDescription": "REGISTERED AND RENEWED",
+    "serialNumber": "73190217",
+    "applicationNumber": "73190217",
+    "registrationNumber": "1276233",
+    "filingDate": "1978-10-23",
+    "registrationDate": "1984-05-01",
+    "publicationDate": "1984-02-07",
+    "priorityDate": null,
+    "statusDate": null,
+    "renewalDate": null,
+    "nextFormToFile": null,
+    "maintenanceDeadlineWithoutFee": null,
+    "maintenanceDeadlineWithFee": null,
+    "expiryDate": null,
+    "ownerNames": [
+      "Nike, Inc.",
+      "Nike, Inc."
+    ],
+    "owners": [
+      {
+        "name": "Nike, Inc.",
+        "legalEntity": "CORPORATION",
+        "address": null,
+        "rawText": [
+          "(REGISTRANT) Nike, Inc. (CORPORATION; OREGON, USA); Suite 115, 8285 SW. Nimbus, Beaverton, OREGON 97005, UNITED STATES",
+          "(LAST LISTED OWNER) Nike, Inc. (CORPORATION; OREGON, USA); One Bowerman Drive, Beaverton, OREGON 970056453, UNITED STATES"
+        ]
+      },
+      {
+        "name": "Nike, Inc.",
+        "legalEntity": "CORPORATION",
+        "address": null,
+        "rawText": [
+          "(REGISTRANT) Nike, Inc. (CORPORATION; OREGON, USA); Suite 115, 8285 SW. Nimbus, Beaverton, OREGON 97005, UNITED STATES",
+          "(LAST LISTED OWNER) Nike, Inc. (CORPORATION; OREGON, USA); One Bowerman Drive, Beaverton, OREGON 970056453, UNITED STATES"
+        ]
+      }
+    ],
+    "attorneyName": "Jennifer Martin Reynolds",
+    "attorneyEmail": null,
+    "niceClasses": [
+      25
+    ],
+    "goodsAndServices": [
+      "IC 025: Athletic Shoes Designed for Running and Soles for Use with Such Shoes."
+    ],
+    "goodsAndServicesByClass": [
+      {
+        "classNumber": 25,
+        "goodsAndServices": "IC 025: Athletic Shoes Designed for Running and Soles for Use with Such Shoes.",
+        "firstUseAnywhereDate": "1973-04-30",
+        "firstUseInCommerceDate": "1973-04-30"
+      }
+    ],
+    "markType": [
+      "TRADEMARK"
+    ],
+    "markDescription": null,
+    "designCodes": null,
+    "filingBasis": [
+      "1a"
+    ],
+    "drawingCodeDescription": "(1) TYPED DRAWING",
+    "standardCharacterClaim": false,
+    "markDisclaimer": null,
+    "firstUseAnywhereDate": "1973-04-30",
+    "firstUseInCommerceDate": "1973-04-30",
+    "usClass": [
+      "039."
+    ],
+    "prosecutionSummary": null,
+    "proceedingsCount": 0,
+    "proceedingsTotal": 0,
+    "proceedings": null,
+    "maintenance": null,
+    "sourceFlags": {
+      "section8": true,
+      "section15": true,
+      "section12c": false,
+      "assignmentRecorded": true
+    },
+    "internationalId": null,
+    "detailEnriched": false,
+    "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=73190217&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch",
+    "uiUrl": "https://tmsearch.uspto.gov/search/search-results/73190217",
+    "markImageUrl": "https://tsdr.uspto.gov/img/73190217/large",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)"
+    ],
+    "searchTerm": "Nike, Inc.",
+    "searchBy": "owner",
+    "matchedOwner": "Nike, Inc.",
+    "scrapedAt": "2026-12-22T12:50:44Z",
+    "disclaimer": "Public register data for information and research only — not legal advice. Verify with the official register before acting. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API under EUIPO API Conditions of Use.",
+    "riskFlags": [
+      "REGISTERED_ACTIVE",
+      "SECTION_8_FILED",
+      "SECTION_15_FILED",
+      "ASSIGNMENT_RECORDED"
+    ],
+    "riskNotes": [
+      {
+        "code": "REGISTERED_ACTIVE",
+        "reason": "Registered and active"
+      },
+      {
+        "code": "SECTION_8_FILED",
+        "reason": "USPTO record shows a Section 8 declaration entry"
+      },
+      {
+        "code": "SECTION_15_FILED",
+        "reason": "USPTO record shows a Section 15 declaration entry"
+      },
+      {
+        "code": "ASSIGNMENT_RECORDED",
+        "reason": "USPTO record shows a recorded assignment"
+      }
+    ],
+    "riskLevel": "LOW"
+  },
+  {
+    "recordType": "trademark",
+    "office": "USPTO",
+    "recordId": "USPTO:73799044",
+    "snapshotKey": "USPTO:73799044",
+    "trademarkName": "NIKE AIR",
+    "statusGroup": "REGISTERED",
+    "statusLive": true,
+    "statusCode": "800",
+    "statusDetail": null,
+    "statusDescription": "REGISTERED AND RENEWED",
+    "serialNumber": "73799044",
+    "applicationNumber": "73799044",
+    "registrationNumber": "1571066",
+    "filingDate": "1989-05-10",
+    "registrationDate": "1989-12-12",
+    "publicationDate": "1989-09-19",
+    "priorityDate": null,
+    "statusDate": null,
+    "renewalDate": null,
+    "nextFormToFile": null,
+    "maintenanceDeadlineWithoutFee": null,
+    "maintenanceDeadlineWithFee": null,
+    "expiryDate": null,
+    "ownerNames": [
+      "NIKE, INC.",
+      "NIKE, INC."
+    ],
+    "owners": [
+      {
+        "name": "NIKE, INC.",
+        "legalEntity": "CORPORATION",
+        "address": null,
+        "rawText": [
+          "(REGISTRANT) NIKE, INC. (CORPORATION; OREGON, USA); 3900 S.W. MURRAY BOULEVARD, BEAVERTON, OREGON 97005, UNITED STATES",
+          "(LAST LISTED OWNER) NIKE, INC. (CORPORATION; OREGON, USA); One Bowerman Drive, Beaverton, OREGON 970056453, UNITED STATES"
+        ]
+      },
+      {
+        "name": "NIKE, INC.",
+        "legalEntity": "CORPORATION",
+        "address": null,
+        "rawText": [
+          "(REGISTRANT) NIKE, INC. (CORPORATION; OREGON, USA); 3900 S.W. MURRAY BOULEVARD, BEAVERTON, OREGON 97005, UNITED STATES",
+          "(LAST LISTED OWNER) NIKE, INC. (CORPORATION; OREGON, USA); One Bowerman Drive, Beaverton, OREGON 970056453, UNITED STATES"
+        ]
+      }
+    ],
+    "attorneyName": "Jennifer Martin Reynolds",
+    "attorneyEmail": null,
+    "niceClasses": [
+      25
+    ],
+    "goodsAndServices": [
+      "IC 025: CLOTHING, NAMELY T-SHIRTS [ , PULLOVERS, SWEATSHIRTS (( , JACKETS, [ PANTS, ] SHORTS AND SOCKS )) ]."
+    ],
+    "goodsAndServicesByClass": [
+      {
+        "classNumber": 25,
+        "goodsAndServices": "IC 025: CLOTHING, NAMELY T-SHIRTS [ , PULLOVERS, SWEATSHIRTS (( , JACKETS, [ PANTS, ] SHORTS AND SOCKS )) ].",
+        "firstUseAnywhereDate": "1987-07-14",
+        "firstUseInCommerceDate": "1987-07-14"
+      }
+    ],
+    "markType": [
+      "TRADEMARK"
+    ],
+    "markDescription": null,
+    "designCodes": [
+      "26.17.25 - Other lines, bands or bars"
+    ],
+    "filingBasis": [
+      "1a"
+    ],
+    "drawingCodeDescription": "(3) DESIGN PLUS WORDS, LETTERS, AND/OR NUMBERS",
+    "standardCharacterClaim": false,
+    "markDisclaimer": null,
+    "firstUseAnywhereDate": "1987-07-14",
+    "firstUseInCommerceDate": "1987-07-14",
+    "usClass": [
+      "039 022."
+    ],
+    "prosecutionSummary": null,
+    "proceedingsCount": 0,
+    "proceedingsTotal": 0,
+    "proceedings": null,
+    "maintenance": null,
+    "sourceFlags": {
+      "section8": true,
+      "section15": true,
+      "section12c": false,
+      "assignmentRecorded": true
+    },
+    "internationalId": null,
+    "detailEnriched": false,
+    "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=73799044&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch",
+    "uiUrl": "https://tmsearch.uspto.gov/search/search-results/73799044",
+    "markImageUrl": "https://tsdr.uspto.gov/img/73799044/large",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)"
+    ],
+    "searchTerm": "Nike, Inc.",
+    "searchBy": "owner",
+    "matchedOwner": "Nike, Inc.",
+    "scrapedAt": "2026-12-22T12:50:44Z",
+    "disclaimer": "Public register data for information and research only — not legal advice. Verify with the official register before acting. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API under EUIPO API Conditions of Use.",
+    "riskFlags": [
+      "REGISTERED_ACTIVE",
+      "SECTION_8_FILED",
+      "SECTION_15_FILED",
+      "ASSIGNMENT_RECORDED"
+    ],
+    "riskNotes": [
+      {
+        "code": "REGISTERED_ACTIVE",
+        "reason": "Registered and active"
+      },
+      {
+        "code": "SECTION_8_FILED",
+        "reason": "USPTO record shows a Section 8 declaration entry"
+      },
+      {
+        "code": "SECTION_15_FILED",
+        "reason": "USPTO record shows a Section 15 declaration entry"
+      },
+      {
+        "code": "ASSIGNMENT_RECORDED",
+        "reason": "USPTO record shows a recorded assignment"
+      }
+    ],
+    "riskLevel": "LOW"
+  },
+  {
+    "recordType": "trademark",
+    "office": "USPTO",
+    "recordId": "USPTO:50027221",
+    "snapshotKey": "USPTO:50027221",
+    "trademarkName": "",
+    "statusGroup": "PENDING",
+    "statusLive": true,
+    "statusCode": "630",
+    "statusDetail": null,
+    "statusDescription": "NEW APPLICATION - RECORD INITIALIZED NOT ASSIGNED TO EXAMINER",
+    "serialNumber": "50027221",
+    "applicationNumber": "50027221",
+    "registrationNumber": null,
+    "filingDate": "2026-08-02",
+    "registrationDate": null,
+    "publicationDate": null,
+    "priorityDate": "2026-02-02",
+    "statusDate": null,
+    "renewalDate": null,
+    "nextFormToFile": null,
+    "maintenanceDeadlineWithoutFee": null,
+    "maintenanceDeadlineWithFee": null,
+    "expiryDate": null,
+    "ownerNames": [
+      "OpenAI OpCo, LLC"
+    ],
+    "owners": [
+      {
+        "name": "OpenAI OpCo, LLC",
+        "legalEntity": "LIMITED LIABILITY COMPANY",
+        "address": null,
+        "rawText": [
+          "(APPLICANT) OpenAI OpCo, LLC (LIMITED LIABILITY COMPANY; Delaware, USA); 1455 3rd Street, San Francisco, California 94158, UNITED STATES"
+        ]
+      }
+    ],
+    "attorneyName": "Rebecca Y. McCurry",
+    "attorneyEmail": null,
+    "niceClasses": [
+      9,
+      42
+    ],
+    "goodsAndServices": [
+      "IC 009: Recorded and downloadable computer software and computer programs; recorded and downloadable computer software development tools; interactive computer software; mobile software applications; downloadable and recorded databases; downloadable computer software and programs for using language models; downloadable computer software for developing and operating artificial intelligence based applications; downloadable software used for training and simulating artificial intelligence models; downloadable software for application and database integration; downloadable software for use as an application programming interface (API); downloadable computer software and programs for machine learning; downloadable computer software and programs for natural language processing, generation, understanding, reasoning, and analysis; downloadable computer software and programs for detecting, recognizing, processing, analyzing, understanding, creating, generating, enhancing, and/or editing text, voice, speech, audio, music, images, graphics, and/or video; downloadable computer software and programs for conversion of text and data files into software code, for detecting, recognizing, processing, analyzing, understanding, generating and/or editing software code, and for multilingual text and speech recognition, translation, and transcription; downloadable computer software and programs for sharing datasets for the purpose of machine learning, predictive analytics, and building language and image models, for developing and implementing artificial neural networks, for simulation environments for the purpose of testing artificial intelligence agents, algorithms, or programs, and for using, customizing, fine-tuning, and adapting artificial intelligence models; downloadable computer software and programs for building, using, and deploying autonomous agents, semi-autonomous agents, and intelligent agents; downloadable computer software and programs for task automation and workflow orchestration; downloadable software for code generation, optimization, and analysis; downloadable software for accessing, reviewing, and analyzing codebases; downloadable software for analyzing, monitoring, improving, controlling, tracking, and reducing the complexity of software codebases, improving software quality, and improving developer productivity; downloadable software for automated software coding, source code migrations, source code upgrades, codebase transformations, and initiation and generation of pull requests, all facilitated by artificial intelligence (AI) agents; downloadable software for integrated development environment (IDE) plugins and extensions; downloadable software featuring artificial intelligence (AI) and foundational language models for integrated development software, use in an integrated development environment (IDE), for automating test-driven development (TDD), code reviews, and for software development productivity tools; downloadable software for inferring and modeling application components and application services, their  interconnectivities, dependencies on resources, and deployment needs from application source code, configuration files, executable programs, files and commands, build and packaging files, and user inputs about the applications; downloadable software for an intelligent question and answer system related to coding and software development; downloadable software for use in analyzing computer code to identify, troubleshoot, debug, modify, analyze and improve source code and scripts for functionality, quality and defects; downloadable software for drafting, summarizing, designing, generating, creating, editing and publishing documents, charts, written content, spreadsheets, presentations, and emails; downloadable computer software and computer programs for searching, browsing, accessing, processing, analyzing, monitoring, understanding, and taking action in response to websites, user interfaces, and data; downloadable computer software and programs for multi-modal processing and understanding of text, audio, image, and video; downloadable computer software and programs for generating synthetic data and synthetic training environments..",
+      "IC 042: Scientific and technological services and research and design relating thereto; industrial analysis, industrial research and industrial design services; quality control and authentication services; design and development of computer hardware and software; providing online non-downloadable computer software; software as a service [SaaS]; platform as a service [PaaS]; providing online nondownloadable computer software for developing and operating artificial intelligence-based applications; providing online non-downloadable software used for training and simulating artificial intelligence models; application service provider featuring application programming interface (API) software; providing online non-downloadable software and computer programs for using language models; providing online non-downloadable software and computer programs for machine learning; providing online non-downloadable software and computer programs for natural language processing, generation, understanding, reasoning, and analysis; providing online non-downloadable software and computer programs for detecting, recognizing, processing, analyzing, understanding, creating, generating, enhancing, and/or editing text, voice, speech, audio, music, images, graphics, and/or video; providing online non-downloadable software and computer programs for conversion of text and data files into software code, for detecting, recognizing, processing, analyzing, understanding, generating and/or editing software code, and for multilingual text and speech recognition, translation, and transcription; providing online non-downloadable software and computer programs for sharing datasets for the purpose of machine learning, predictive analytics, and building language and image models, for developing and implementing artificial neural networks, for the purpose of testing artificial intelligence agents, algorithms, or programs, and for using, customizing, fine-tuning, and adapting artificial intelligence models; providing online non-downloadable software and computer programs for task automation and workflow orchestration; providing online non-downloadable software and computer programs for building, using, and deploying autonomous agents, semi-autonomous agents, and intelligent agents; providing online non-downloadable software for code generation, optimization, and analysis; providing online non-downloadable software for accessing, reviewing, and analyzing codebases; providing online non-downloadable software for analyzing, monitoring, improving, controlling, tracking, and reducing the complexity of software codebases, improving software quality, and improving developer productivity; providing online non-downloadable software for automated software coding, source code migrations, source code upgrades, codebase transformations, and initiation and generation of pull requests, all facilitated by artificial intelligence (AI) agents; providing online non-downloadable software for integrated development environment (IDE) plugins and extensions; providing online non-downloadable software featuring artificial intelligence (AI) and foundational language models for integrated development software, use in an integrated development environment (IDE), for automating test-driven development (TDD), code reviews, and for software development productivity tools; providing online non-downloadable software for inferring and modeling application components and application services, their interconnectivities, dependencies on resources, and deployment needs from application source code, configuration files, executable programs, files and commands, build and packaging files, and user inputs about the applications; providing online nondownloadable software for an intelligent question and answer system related to coding and software development; providing online non-downloadable software for use in analyzing computer code to identify, troubleshoot, debug, modify, analyze and improve source code and scripts for functionality, quality and defects; providing online non-downloadable software and computer programs for drafting, summarizing, designing, generating, creating, editing and publishing documents, charts, written content, spreadsheets, presentations, and emails; providing online non-downloadable software for searching, browsing, accessing, processing, analyzing, monitoring, understanding, and taking action in response to websites, user interfaces, and data; providing online non-downloadable software and computer programs for multi-modal processing and understanding of text, audio, image, and video; providing online non-downloadable software and computer programs for generating synthetic data and synthetic training environments.."
+    ],
+    "goodsAndServicesByClass": [
+      {
+        "classNumber": 9,
+        "goodsAndServices": "IC 009: Recorded and downloadable computer software and computer programs; recorded and downloadable computer software development tools; interactive computer software; mobile software applications; downloadable and recorded databases; downloadable computer software and programs for using language models; downloadable computer software for developing and operating artificial intelligence based applications; downloadable software used for training and simulating artificial intelligence models; downloadable software for application and database integration; downloadable software for use as an application programming interface (API); downloadable computer software and programs for machine learning; downloadable computer software and programs for natural language processing, generation, understanding, reasoning, and analysis; downloadable computer software and programs for detecting, recognizing, processing, analyzing, understanding, creating, generating, enhancing, and/or editing text, voice, speech, audio, music, images, graphics, and/or video; downloadable computer software and programs for conversion of text and data files into software code, for detecting, recognizing, processing, analyzing, understanding, generating and/or editing software code, and for multilingual text and speech recognition, translation, and transcription; downloadable computer software and programs for sharing datasets for the purpose of machine learning, predictive analytics, and building language and image models, for developing and implementing artificial neural networks, for simulation environments for the purpose of testing artificial intelligence agents, algorithms, or programs, and for using, customizing, fine-tuning, and adapting artificial intelligence models; downloadable computer software and programs for building, using, and deploying autonomous agents, semi-autonomous agents, and intelligent agents; downloadable computer software and programs for task automation and workflow orchestration; downloadable software for code generation, optimization, and analysis; downloadable software for accessing, reviewing, and analyzing codebases; downloadable software for analyzing, monitoring, improving, controlling, tracking, and reducing the complexity of software codebases, improving software quality, and improving developer productivity; downloadable software for automated software coding, source code migrations, source code upgrades, codebase transformations, and initiation and generation of pull requests, all facilitated by artificial intelligence (AI) agents; downloadable software for integrated development environment (IDE) plugins and extensions; downloadable software featuring artificial intelligence (AI) and foundational language models for integrated development software, use in an integrated development environment (IDE), for automating test-driven development (TDD), code reviews, and for software development productivity tools; downloadable software for inferring and modeling application components and application services, their  interconnectivities, dependencies on resources, and deployment needs from application source code, configuration files, executable programs, files and commands, build and packaging files, and user inputs about the applications; downloadable software for an intelligent question and answer system related to coding and software development; downloadable software for use in analyzing computer code to identify, troubleshoot, debug, modify, analyze and improve source code and scripts for functionality, quality and defects; downloadable software for drafting, summarizing, designing, generating, creating, editing and publishing documents, charts, written content, spreadsheets, presentations, and emails; downloadable computer software and computer programs for searching, browsing, accessing, processing, analyzing, monitoring, understanding, and taking action in response to websites, user interfaces, and data; downloadable computer software and programs for multi-modal processing and understanding of text, audio, image, and video; downloadable computer software and programs for generating synthetic data and synthetic training environments..",
+        "firstUseAnywhereDate": null,
+        "firstUseInCommerceDate": null
+      },
+      {
+        "classNumber": 42,
+        "goodsAndServices": "IC 042: Scientific and technological services and research and design relating thereto; industrial analysis, industrial research and industrial design services; quality control and authentication services; design and development of computer hardware and software; providing online non-downloadable computer software; software as a service [SaaS]; platform as a service [PaaS]; providing online nondownloadable computer software for developing and operating artificial intelligence-based applications; providing online non-downloadable software used for training and simulating artificial intelligence models; application service provider featuring application programming interface (API) software; providing online non-downloadable software and computer programs for using language models; providing online non-downloadable software and computer programs for machine learning; providing online non-downloadable software and computer programs for natural language processing, generation, understanding, reasoning, and analysis; providing online non-downloadable software and computer programs for detecting, recognizing, processing, analyzing, understanding, creating, generating, enhancing, and/or editing text, voice, speech, audio, music, images, graphics, and/or video; providing online non-downloadable software and computer programs for conversion of text and data files into software code, for detecting, recognizing, processing, analyzing, understanding, generating and/or editing software code, and for multilingual text and speech recognition, translation, and transcription; providing online non-downloadable software and computer programs for sharing datasets for the purpose of machine learning, predictive analytics, and building language and image models, for developing and implementing artificial neural networks, for the purpose of testing artificial intelligence agents, algorithms, or programs, and for using, customizing, fine-tuning, and adapting artificial intelligence models; providing online non-downloadable software and computer programs for task automation and workflow orchestration; providing online non-downloadable software and computer programs for building, using, and deploying autonomous agents, semi-autonomous agents, and intelligent agents; providing online non-downloadable software for code generation, optimization, and analysis; providing online non-downloadable software for accessing, reviewing, and analyzing codebases; providing online non-downloadable software for analyzing, monitoring, improving, controlling, tracking, and reducing the complexity of software codebases, improving software quality, and improving developer productivity; providing online non-downloadable software for automated software coding, source code migrations, source code upgrades, codebase transformations, and initiation and generation of pull requests, all facilitated by artificial intelligence (AI) agents; providing online non-downloadable software for integrated development environment (IDE) plugins and extensions; providing online non-downloadable software featuring artificial intelligence (AI) and foundational language models for integrated development software, use in an integrated development environment (IDE), for automating test-driven development (TDD), code reviews, and for software development productivity tools; providing online non-downloadable software for inferring and modeling application components and application services, their interconnectivities, dependencies on resources, and deployment needs from application source code, configuration files, executable programs, files and commands, build and packaging files, and user inputs about the applications; providing online nondownloadable software for an intelligent question and answer system related to coding and software development; providing online non-downloadable software for use in analyzing computer code to identify, troubleshoot, debug, modify, analyze and improve source code and scripts for functionality, quality and defects; providing online non-downloadable software and computer programs for drafting, summarizing, designing, generating, creating, editing and publishing documents, charts, written content, spreadsheets, presentations, and emails; providing online non-downloadable software for searching, browsing, accessing, processing, analyzing, monitoring, understanding, and taking action in response to websites, user interfaces, and data; providing online non-downloadable software and computer programs for multi-modal processing and understanding of text, audio, image, and video; providing online non-downloadable software and computer programs for generating synthetic data and synthetic training environments..",
+        "firstUseAnywhereDate": null,
+        "firstUseInCommerceDate": null
+      }
+    ],
+    "markType": [
+      "TRADEMARK",
+      "SERVICE MARK"
+    ],
+    "markDescription": "Color is not claimed as a feature of the mark. The mark consists of an angle bracket and an underscore in the middle of a scalloped blossom.",
+    "designCodes": [
+      "05.05.25 - Daffodils; Iris  (flower); Other flowers",
+      "24.17.14 - Ampersands (&); At symbol (@); Brackets, punctuation; Commas; Diacritical marks; Exclamation points (!¡); Punctuation marks; Question marks (?)",
+      "26.01.07 - Circles with a decorative border, including scalloped, ruffled and zig-zag edges",
+      "26.17.05 - Bands, horizontal; Bars, horizontal; Horizontal line(s), band(s) or bar(s); Lines, horizontal",
+      "26.17.12 - Angles (geometric); Chevrons"
+    ],
+    "filingBasis": [
+      "1b",
+      "44d"
+    ],
+    "drawingCodeDescription": "(2) DESIGN ONLY",
+    "standardCharacterClaim": false,
+    "markDisclaimer": null,
+    "firstUseAnywhereDate": null,
+    "firstUseInCommerceDate": null,
+    "usClass": [
+      "026 038 023 036 021.",
+      "101 100."
+    ],
+    "prosecutionSummary": null,
+    "proceedingsCount": 0,
+    "proceedingsTotal": 0,
+    "proceedings": null,
+    "maintenance": null,
+    "sourceFlags": {
+      "section8": false,
+      "section15": false,
+      "section12c": false,
+      "assignmentRecorded": false
+    },
+    "internationalId": null,
+    "detailEnriched": false,
+    "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=50027221&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch",
+    "uiUrl": "https://tmsearch.uspto.gov/search/search-results/50027221",
+    "markImageUrl": "https://tsdr.uspto.gov/img/50027221/large",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)"
+    ],
+    "searchTerm": "OpenAI OpCo, LLC",
+    "searchBy": "owner",
+    "matchedOwner": "OpenAI OpCo, LLC",
+    "scrapedAt": "2026-12-22T12:50:44Z",
+    "disclaimer": "Public register data for information and research only — not legal advice. Verify with the official register before acting. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API under EUIPO API Conditions of Use.",
+    "riskFlags": [
+      "PENDING_APPLICATION",
+      "MULTI_CLASS"
+    ],
+    "riskNotes": [
+      {
+        "code": "PENDING_APPLICATION",
+        "reason": "NEW APPLICATION - RECORD INITIALIZED NOT ASSIGNED TO EXAMINER"
+      },
+      {
+        "code": "MULTI_CLASS",
+        "reason": "2 Nice classes"
+      }
+    ],
+    "riskLevel": "LOW"
+  },
+  {
+    "recordType": "trademark",
+    "office": "USPTO",
+    "recordId": "USPTO:50064513",
+    "snapshotKey": "USPTO:50064513",
+    "trademarkName": "JALAPENO",
+    "statusGroup": "PENDING",
+    "statusLive": true,
+    "statusCode": "641",
+    "statusDetail": null,
+    "statusDescription": "NON-FINAL ACTION - MAILED",
+    "serialNumber": "50064513",
+    "applicationNumber": "50064513",
+    "registrationNumber": null,
+    "filingDate": "2026-08-21",
+    "registrationDate": null,
+    "publicationDate": null,
+    "priorityDate": "2026-02-24",
+    "statusDate": null,
+    "renewalDate": null,
+    "nextFormToFile": null,
+    "maintenanceDeadlineWithoutFee": null,
+    "maintenanceDeadlineWithFee": null,
+    "expiryDate": null,
+    "ownerNames": [
+      "OpenAI OpCo, LLC"
+    ],
+    "owners": [
+      {
+        "name": "OpenAI OpCo, LLC",
+        "legalEntity": "LIMITED LIABILITY COMPANY",
+        "address": null,
+        "rawText": [
+          "(APPLICANT) OpenAI OpCo, LLC (LIMITED LIABILITY COMPANY; Delaware, USA); 1455 3rd Street, San Francisco, California 94158, UNITED STATES"
+        ]
+      }
+    ],
+    "attorneyName": "Joseph T. Kucala, Jr.",
+    "attorneyEmail": null,
+    "niceClasses": [
+      9,
+      42
+    ],
+    "goodsAndServices": [
+      "IC 009: Computer hardware; Integrated circuits; Microprocessors and semi-conductors; data processing units for use in the fields of artificial intelligence, high performance computing, and data center operations.",
+      "IC 042: Computer hardware design."
+    ],
+    "goodsAndServicesByClass": [
+      {
+        "classNumber": 9,
+        "goodsAndServices": "IC 009: Computer hardware; Integrated circuits; Microprocessors and semi-conductors; data processing units for use in the fields of artificial intelligence, high performance computing, and data center operations.",
+        "firstUseAnywhereDate": null,
+        "firstUseInCommerceDate": null
+      },
+      {
+        "classNumber": 42,
+        "goodsAndServices": "IC 042: Computer hardware design.",
+        "firstUseAnywhereDate": null,
+        "firstUseInCommerceDate": null
+      }
+    ],
+    "markType": [
+      "TRADEMARK",
+      "SERVICE MARK"
+    ],
+    "markDescription": null,
+    "designCodes": null,
+    "filingBasis": [
+      "44d"
+    ],
+    "drawingCodeDescription": "(4) STANDARD CHARACTER MARK",
+    "standardCharacterClaim": true,
+    "markDisclaimer": null,
+    "firstUseAnywhereDate": null,
+    "firstUseInCommerceDate": null,
+    "usClass": [
+      "038 026 036 023 021.",
+      "100 101."
+    ],
+    "prosecutionSummary": null,
+    "proceedingsCount": 0,
+    "proceedingsTotal": 0,
+    "proceedings": null,
+    "maintenance": null,
+    "sourceFlags": {
+      "section8": false,
+      "section15": false,
+      "section12c": false,
+      "assignmentRecorded": false
+    },
+    "internationalId": null,
+    "detailEnriched": false,
+    "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=50064513&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch",
+    "uiUrl": "https://tmsearch.uspto.gov/search/search-results/50064513",
+    "markImageUrl": "https://tsdr.uspto.gov/img/50064513/large",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)"
+    ],
+    "searchTerm": "OpenAI OpCo, LLC",
+    "searchBy": "owner",
+    "matchedOwner": "OpenAI OpCo, LLC",
+    "scrapedAt": "2026-12-22T12:50:44Z",
+    "disclaimer": "Public register data for information and research only — not legal advice. Verify with the official register before acting. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API under EUIPO API Conditions of Use.",
+    "riskFlags": [
+      "PENDING_APPLICATION",
+      "OFFICE_ACTION",
+      "MULTI_CLASS"
+    ],
+    "riskNotes": [
+      {
+        "code": "PENDING_APPLICATION",
+        "reason": "NON-FINAL ACTION - MAILED"
+      },
+      {
+        "code": "OFFICE_ACTION",
+        "reason": "NON-FINAL ACTION - MAILED"
+      },
+      {
+        "code": "MULTI_CLASS",
+        "reason": "2 Nice classes"
+      }
+    ],
+    "riskLevel": "MEDIUM"
+  }
+]

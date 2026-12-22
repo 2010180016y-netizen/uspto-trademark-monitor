@@ -304,6 +304,33 @@
         ],
         "description": "Highest severity implied by the risk flags."
       },
+      "similarityScore": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Similarity of this mark to the input referenceMark: 0-100 (weighted Jaro-Winkler text similarity + Soundex phonetic match + Nice-class overlap). Present only when referenceMark is set. Heuristic — not a likelihood-of-confusion analysis."
+      },
+      "similarityBand": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "HIGH",
+          "MEDIUM",
+          "LOW",
+          null
+        ],
+        "description": "Similarity band for similarityScore: HIGH (>= 85), MEDIUM (>= 65), LOW (< 65). Present only when referenceMark is set."
+      },
+      "similarityDetail": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "Component breakdown: jaroWinkler (0-1), phoneticMatch (true/false/null), soundexReference, soundexCandidate, niceClassOverlap (0-1/null), normalizedReference, normalizedCandidate."
+      },
       "changeType": {
         "type": [
           "string",
@@ -360,6 +387,13 @@
           "null"
         ],
         "description": "Field that was searched (wordmark, owner, goodsServices, all, numberLookup)."
+      },
+      "matchedOwner": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Owner / applicant name from the ownerName / ownerNames[] portfolio watchlist that matched this record (null when the record came from a wordmark, number or goods/services query)."
       },
       "detailEnriched": {
         "type": "boolean",
@@ -425,6 +459,13 @@
           "null"
         ],
         "description": "Link to the mark in the office's search UI (USPTO Trademark Search)."
+      },
+      "markImageUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "USPTO mark drawing image URL (public TSDR endpoint, keyless): https://tsdr.uspto.gov/img/<serialNumber>/large. Verified HTTP 200 image/png for live and dead marks; null for EUIPO records and 404 when USPTO publishes no image for the serial."
       },
       "usClass": {
         "type": [
@@ -541,7 +582,7 @@
           "array",
           "null"
         ],
-        "description": "Clearance summary: up to 5 conflict candidates — recordId, serialNumber, applicationNumber, trademarkName, statusGroup, statusDescription, statusLive, niceClasses, filingDate, riskFlags, riskLevel, similarity, sourceUrl."
+        "description": "Clearance summary: up to 5 conflict candidates — recordId, serialNumber, applicationNumber, trademarkName, statusGroup, statusDescription, statusLive, niceClasses, filingDate, riskFlags, riskLevel, similarity, similarityScore (0-100 term-vs-mark heuristic), similarityBand, sourceUrl."
       },
       "generatedAt": {
         "type": [
@@ -566,14 +607,18 @@
           "serialNumber",
           "applicationNumber",
           "ownerNames",
+          "matchedOwner",
           "niceClasses",
           "filingDate",
           "registrationDate",
           "renewalDate",
           "riskLevel",
           "riskFlags",
+          "similarityScore",
+          "similarityBand",
           "changeType",
-          "sourceUrl"
+          "sourceUrl",
+          "markImageUrl"
         ]
       },
       "display": {
@@ -611,6 +656,10 @@
             "label": "Owner",
             "format": "text"
           },
+          "matchedOwner": {
+            "label": "Matched owner",
+            "format": "text"
+          },
           "niceClasses": {
             "label": "Classes",
             "format": "text"
@@ -635,12 +684,24 @@
             "label": "Risk flags",
             "format": "text"
           },
+          "similarityScore": {
+            "label": "Similarity",
+            "format": "number"
+          },
+          "similarityBand": {
+            "label": "Similarity band",
+            "format": "text"
+          },
           "changeType": {
             "label": "Change",
             "format": "text"
           },
           "sourceUrl": {
             "label": "Official record",
+            "format": "link"
+          },
+          "markImageUrl": {
+            "label": "Mark image",
             "format": "link"
           }
         }
@@ -737,6 +798,7 @@
           "statusDescription",
           "previousStatusGroup",
           "ownerNames",
+          "matchedOwner",
           "niceClasses",
           "filingDate",
           "riskFlags",
@@ -778,6 +840,10 @@
           },
           "ownerNames": {
             "label": "Owner",
+            "format": "text"
+          },
+          "matchedOwner": {
+            "label": "Matched owner",
             "format": "text"
           },
           "niceClasses": {
@@ -866,6 +932,89 @@
           "disclaimer": {
             "label": "Disclaimer (not legal advice)",
             "format": "text"
+          }
+        }
+      }
+    },
+    "similarityRanking": {
+      "title": "Similarity ranking",
+      "description": "Reference-mark similarity ranking (referenceMark input): 0-100 similarityScore and HIGH / MEDIUM / LOW band per matched trademark, with the Jaro-Winkler / Soundex / Nice-class breakdown. Heuristic — not legal advice.",
+      "transformation": {
+        "fields": [
+          "recordId",
+          "trademarkName",
+          "similarityScore",
+          "similarityBand",
+          "similarityDetail",
+          "office",
+          "serialNumber",
+          "registrationNumber",
+          "statusGroup",
+          "ownerNames",
+          "matchedOwner",
+          "niceClasses",
+          "filingDate",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordId": {
+            "label": "Record",
+            "format": "text"
+          },
+          "trademarkName": {
+            "label": "Mark",
+            "format": "text"
+          },
+          "similarityScore": {
+            "label": "Similarity",
+            "format": "number"
+          },
+          "similarityBand": {
+            "label": "Band",
+            "format": "text"
+          },
+          "similarityDetail": {
+            "label": "Breakdown",
+            "format": "object"
+          },
+          "office": {
+            "label": "Office",
+            "format": "text"
+          },
+          "serialNumber": {
+            "label": "Serial",
+            "format": "text"
+          },
+          "registrationNumber": {
+            "label": "Reg. no.",
+            "format": "text"
+          },
+          "statusGroup": {
+            "label": "Status",
+            "format": "text"
+          },
+          "ownerNames": {
+            "label": "Owner",
+            "format": "text"
+          },
+          "matchedOwner": {
+            "label": "Matched owner",
+            "format": "text"
+          },
+          "niceClasses": {
+            "label": "Classes",
+            "format": "text"
+          },
+          "filingDate": {
+            "label": "Filed",
+            "format": "date"
+          },
+          "sourceUrl": {
+            "label": "Official record",
+            "format": "link"
           }
         }
       }

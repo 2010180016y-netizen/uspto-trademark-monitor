@@ -22,6 +22,11 @@
       "title": "Clearance Summary view",
       "template": "{{links.apiDefaultDatasetUrl}}/items?view=clearanceSummary"
     },
+    "similarity": {
+      "type": "string",
+      "title": "Similarity ranking view (referenceMark)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=similarityRanking"
+    },
     "summary": {
       "type": "string",
       "title": "Run summary (RUN_SUMMARY)",

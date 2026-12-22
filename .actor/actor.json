@@ -2,10 +2,10 @@
   "actorSpecification": 1,
   "name": "trademark-intelligence",
   "title": "USPTO Trademark Renewal, Office Action & Deadline Monitor (No API Key)",
-  "description": "Monitor US trademarks with no login and no API key: normalized status, renewal/maintenance deadlines (Section 8/15, renewal), office-action and opposition risk flags, NEW/CHANGED change watch for scheduled runs, and a one-row clearance verdict (CLEAR / CONFLICT / DEAD_ONLY / REVIEW) per search term. EU trademarks via the official EUIPO API — Beta, bring your own free EUIPO Client ID/Secret (TMview not supported). Public register data — not legal advice.",
+  "description": "Monitor US trademarks with no login and no API key: normalized status, renewal/maintenance deadlines (Section 8/15, renewal), office-action and opposition risk flags, NEW/CHANGED change watch, a new-filings feed with first-run baseline, a one-row clearance verdict (CLEAR / CONFLICT / DEAD_ONLY / REVIEW) per search term, reference-mark similarity scoring (Jaro-Winkler + Soundex), a bulk owner portfolio watchlist and Slack/webhook alerts. EU trademarks via the official EUIPO API — Beta, bring your own free EUIPO Client ID/Secret (TMview not supported). Public register data — not legal advice.",
   "seoTitle": "USPTO Trademark Renewal, Office Action & Deadline Monitor — Watch & Clearance (No API Key)",
-  "seoDescription": "Monitor USPTO trademarks and deadlines without an API key: renewal and Section 8/15 deadlines, office action and opposition risk flags, daily NEW/CHANGED watch, clearance verdict rows (CLEAR/CONFLICT) and an MCP endpoint for AI agents. Not legal advice.",
-  "version": "2.0",
+  "seoDescription": "Monitor USPTO trademarks and deadlines without an API key: renewal and Section 8/15 deadlines, office action and opposition risk flags, daily NEW/CHANGED watch, new-filing feed, clearance verdict rows (CLEAR/CONFLICT), similarity scoring for a reference mark, bulk owner watchlist, Slack/webhook alerts and an MCP endpoint for AI agents. Not legal advice.",
+  "version": "3.0",
   "buildTag": "latest",
   "categories": [
     "BRAND_MONITORING",

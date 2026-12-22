@@ -25,6 +25,7 @@ from typing import Any
 
 from . import config
 from .normalize import utc_now
+from .similarity import score_similarity
 
 _SIMILARITY_RANK = {"exact": 0, "strong": 1, "weak": 2, None: 3}
 _RISK_RANK = {"HIGH": 0, "MEDIUM": 1, "LOW": 2, "NONE": 3}
@@ -71,7 +72,7 @@ def _is_live(record: dict[str, Any]) -> bool:
     return record.get("statusLive") is not False
 
 
-def _conflict_entry(record: dict[str, Any], sim: str | None) -> dict[str, Any]:
+def _conflict_entry(record: dict[str, Any], sim: str | None, similarity_score: int | None = None, similarity_band: str | None = None) -> dict[str, Any]:
     return {
         "recordId": record.get("recordId"),
         "office": record.get("office"),
@@ -88,6 +89,8 @@ def _conflict_entry(record: dict[str, Any], sim: str | None) -> dict[str, Any]:
         "riskFlags": record.get("riskFlags") or [],
         "riskLevel": record.get("riskLevel"),
         "similarity": sim,
+        "similarityScore": similarity_score,
+        "similarityBand": similarity_band,
         "sourceUrl": record.get("sourceUrl"),
     }
 
@@ -106,6 +109,9 @@ def summarize_term(
     offices = list(offices or ["USPTO"])
 
     sims = {id(r): similarity(term, r.get("trademarkName") or "") for r in records}
+    # v3: supplementary 0-100 similarity score (Jaro-Winkler + Soundex) between the
+    # search term and each matched mark name — evidence only, not a verdict input.
+    scores = {id(r): score_similarity(term, r.get("trademarkName") or "") for r in records}
     live = [r for r in records if _is_live(r)]
     dead = [r for r in records if not _is_live(r)]
     exact_all = [r for r in records if sims[id(r)] == "exact"]
@@ -162,7 +168,13 @@ def summarize_term(
 
     ordered = sorted(records, key=_sort_key)
     top_conflicts = [
-        _conflict_entry(r, sims[id(r)]) for r in ordered[: max(0, int(top_limit))]
+        _conflict_entry(
+            r,
+            sims[id(r)],
+            scores[id(r)]["similarityScore"],
+            scores[id(r)]["similarityBand"],
+        )
+        for r in ordered[: max(0, int(top_limit))]
     ]
 
     office_value = offices[0] if len(offices) == 1 else "MULTI"

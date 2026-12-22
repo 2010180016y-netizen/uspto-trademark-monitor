@@ -3,18 +3,28 @@
 from __future__ import annotations
 
 import time
+from datetime import timedelta
 from typing import Any, Awaitable, Callable
 
 from . import config
 from .clearance import summarize_terms, verdict_counts
 from .euipo import EuipoAuthError, EuipoClient
 from .http_client import HttpError, PoliteHttpClient
-from .normalize import normalize_euipo, normalize_uspto, parse_date, utc_now_iso
+from .normalize import normalize_euipo, normalize_uspto, parse_date, utc_now, utc_now_iso
+from .notify import (
+    WebhookUrlError,
+    build_payload,
+    is_slack_webhook,
+    post_webhook,
+    upcoming_deadlines,
+    validate_webhook_url,
+)
 from .queries import (
     build_euipo_rsql,
     build_uspto_lookup_body,
     build_uspto_search_body,
 )
+from .similarity import apply_similarity
 from .snapshot import diff_records
 from .uspto import UsptoBlockedError, UsptoClient
 
@@ -71,9 +81,13 @@ def resolve_input(raw: dict[str, Any] | None) -> dict[str, Any]:
         "euipoNumbers": _str_list("euipoNumbers"),
         "offices": offices,
         "niceClasses": _str_list("niceClasses"),
+        # v3 — bulk owner portfolio watchlist: single ownerName + ownerNames[] merged
+        "ownerName": (str(raw.get("ownerName")).strip() or None) if raw.get("ownerName") else None,
+        "ownerNames": [],
         "statusFilter": str(raw.get("statusFilter") or "all").strip().lower(),
         "filedFrom": (str(raw.get("filedFrom")).strip() or None) if raw.get("filedFrom") else None,
         "filedTo": (str(raw.get("filedTo")).strip() or None) if raw.get("filedTo") else None,
+        "newFilingsDays": None,
         "maxResultsPerQuery": _int("maxResultsPerQuery", config.DEFAULT_MAX_RESULTS_PER_QUERY, 1, 2000),
         "includeDetails": _bool("includeDetails", True),
         "includeProsecutionHistory": _bool("includeProsecutionHistory", False),
@@ -81,8 +95,16 @@ def resolve_input(raw: dict[str, Any] | None) -> dict[str, Any]:
         "watchMode": _bool("watchMode", False),
         "onlyChanges": _bool("onlyChanges", False),
         "stateKey": str(raw.get("stateKey") or config.DEFAULT_STATE_KEY).strip() or config.DEFAULT_STATE_KEY,
+        "firstRunMode": str(raw.get("firstRunMode") or "emitAll").strip(),
+        # v3 — similarity scoring against a reference mark
+        "referenceMark": (str(raw.get("referenceMark")).strip() or None) if raw.get("referenceMark") else None,
+        "referenceNiceClasses": _str_list("referenceNiceClasses"),
         "clearanceMode": _bool("clearanceMode", False),
         "includeClearRows": _bool("includeClearRows", True),
+        # v3 — Slack / webhook notification
+        "notifyWebhookUrl": (str(raw.get("notifyWebhookUrl")).strip() or None) if raw.get("notifyWebhookUrl") else None,
+        "notifyOnlyOnChanges": _bool("notifyOnlyOnChanges", True),
+        "notifyIncludeDeadlines": _bool("notifyIncludeDeadlines", True),
         "freeTierMaxResults": _int("freeTierMaxResults", config.FREE_TIER_DEFAULT_MAX_RESULTS, 1, 200),
         "requestDelayMs": _int("requestDelayMs", config.USPTO_DEFAULT_DELAY_MS, 0, 10_000),
         "maxRetries": _int("maxRetries", 4, 0, 10),
@@ -91,6 +113,32 @@ def resolve_input(raw: dict[str, Any] | None) -> dict[str, Any]:
         "euipoClientSecret": (str(raw.get("euipoClientSecret")).strip() if raw.get("euipoClientSecret") else None),
         "euipoEnvironment": str(raw.get("euipoEnvironment") or "production").strip().lower(),
     }
+
+    # v3 — owner watchlist: merge single ownerName with ownerNames[], de-duplicated in order.
+    merged_owners: list[str] = []
+    for candidate in ([inp["ownerName"]] if inp["ownerName"] else []) + _str_list("ownerNames"):
+        if candidate and candidate not in merged_owners:
+            merged_owners.append(candidate)
+    if len(merged_owners) > config.OWNER_NAMES_MAX:
+        raise InputError(f"ownerName/ownerNames accepts at most {config.OWNER_NAMES_MAX} owner names")
+    inp["ownerNames"] = merged_owners
+
+    # v3 — new-filing feed: newFilingsDays computes filedFrom when no explicit filedFrom is given.
+    days_raw = raw.get("newFilingsDays")
+    if days_raw is not None and not (isinstance(days_raw, str) and not days_raw.strip()):
+        if isinstance(days_raw, bool):
+            raise InputError("newFilingsDays must be an integer between 1 and 365")
+        try:
+            days = int(days_raw)
+        except (TypeError, ValueError):
+            raise InputError("newFilingsDays must be an integer between 1 and 365") from None
+        inp["newFilingsDays"] = max(1, min(config.NEW_FILINGS_DAYS_MAX, days))
+
+    if inp["notifyWebhookUrl"] is not None:
+        try:
+            inp["notifyWebhookUrl"] = validate_webhook_url(inp["notifyWebhookUrl"])
+        except WebhookUrlError as exc:
+            raise InputError(f"notifyWebhookUrl rejected: {exc}") from None
 
     # validation
     valid_search_by = {"wordmark", "owner", "goodsServices", "all"}
@@ -102,16 +150,24 @@ def resolve_input(raw: dict[str, Any] | None) -> dict[str, Any]:
         raise InputError("statusFilter must be all | live | registered | pending | dead")
     if inp["sortBy"] not in {"relevance", "newest", "oldest"}:
         raise InputError("sortBy must be relevance | newest | oldest")
+    if inp["firstRunMode"] not in config.FIRST_RUN_MODES:
+        raise InputError(f"firstRunMode must be one of {list(config.FIRST_RUN_MODES)}")
+    if inp["newFilingsDays"] is not None and not inp["filedFrom"]:
+        inp["filedFrom"] = (utc_now().date() - timedelta(days=int(inp["newFilingsDays"]))).isoformat()
+    if not inp["referenceNiceClasses"]:
+        inp["referenceNiceClasses"] = list(inp["niceClasses"])
     for key in ("filedFrom", "filedTo"):
         if inp[key] and parse_date(inp[key]) is None:
             raise InputError(f"{key} must be a YYYY-MM-DD date")
     if not inp["offices"]:
         raise InputError("Select at least one office: USPTO or EUIPO")
     has_terms = bool(inp["searchTerms"])
+    has_owners = bool(inp["ownerNames"])
     has_numbers = bool(inp["serialNumbers"] or inp["registrationNumbers"] or inp["euipoNumbers"])
-    if not (has_terms or has_numbers):
+    if not (has_terms or has_owners or has_numbers):
         raise InputError(
-            "Provide at least one searchTerm, or a serialNumber / registrationNumber / euipoNumber lookup."
+            "Provide at least one searchTerm, ownerName / ownerNames watchlist entry, "
+            "or a serialNumber / registrationNumber / euipoNumber lookup."
         )
     if inp["onlyChanges"] and not inp["watchMode"]:
         inp["onlyChanges"] = False
@@ -129,6 +185,7 @@ class TrademarkPipeline:
         log: Callable[[str], None] | None = None,
         uspto_client_factory: Callable[[], UsptoClient] | None = None,
         euipo_client_factory: Callable[[], EuipoClient] | None = None,
+        webhook_sender: Callable[[str, dict[str, Any]], dict[str, Any]] | None = None,
         now=None,
     ) -> None:
         self.inp = inp
@@ -137,6 +194,7 @@ class TrademarkPipeline:
         self.kv_set = kv_set
         self.log = log or (lambda msg: None)
         self._now = now
+        self.webhook_sender = webhook_sender
         self.http = PoliteHttpClient(
             config.USER_AGENT,
             request_delay_ms=inp["requestDelayMs"],
@@ -150,11 +208,17 @@ class TrademarkPipeline:
         # recordId -> list of search terms that matched it (for clearance summaries).
         self._record_terms: dict[str, list[str]] = {}
 
+        # The webhook URL is a secret (Slack incoming webhook tokens are bearer secrets): redact it.
+        input_echo: dict[str, Any] = {
+            k: v for k, v in inp.items() if k not in ("euipoClientSecret", "notifyWebhookUrl")
+        }
+        if inp.get("notifyWebhookUrl"):
+            input_echo["notifyWebhookUrl"] = "[redacted]"
         self.summary: dict[str, Any] = {
             "actor": config.ACTOR_NAME,
             "actorVersion": config.ACTOR_VERSION,
             "startedAt": utc_now_iso(),
-            "input": {k: v for k, v in inp.items() if k not in ("euipoClientSecret",)},
+            "input": input_echo,
             "offices": list(inp["offices"]),
             "errors": [],
             "warnings": [],
@@ -165,11 +229,18 @@ class TrademarkPipeline:
                 "recordsMatched": 0,
                 "clearanceRowsEmitted": 0,
                 "rowsSkippedByFreeTierCap": 0,
+                "rowsSkippedByFirstRunBaseline": 0,
                 "new": 0,
                 "changed": 0,
                 "unchanged": 0,
             },
             "clearance": {"enabled": bool(inp.get("clearanceMode")), "queries": 0, "rows": 0, "verdicts": {}},
+            "owners": {"watchlist": list(inp.get("ownerNames") or []), "queries": 0, "recordsByOwner": {}},
+            "similarity": None,
+            "notification": None,
+            "firstRun": False,
+            "firstRunBaseline": False,
+            "firstRunBaselineSavedCount": 0,
             "planLimits": None,
         }
 
@@ -192,7 +263,12 @@ class TrademarkPipeline:
         max_results = self.effective_max_results
         page_size = min(config.USPTO_MAX_PAGE_SIZE, max_results)
 
-        def _run_query(build_body: Callable[[int, int], dict[str, Any]], term: str | None, search_by: str | None) -> None:
+        def _run_query(
+            build_body: Callable[[int, int], dict[str, Any]],
+            term: str | None,
+            search_by: str | None,
+            owner: str | None = None,
+        ) -> None:
             page_from = 0
             added_for_query = 0
             while added_for_query < max_results:
@@ -223,6 +299,8 @@ class TrademarkPipeline:
                             terms = meta[serial].setdefault("matchedTerms", [])
                             if term not in terms:
                                 terms.append(term)
+                            if owner and not meta[serial].get("matchedOwner"):
+                                meta[serial]["matchedOwner"] = owner
                         continue
                     seen.add(serial)
                     docs.append(src)
@@ -230,6 +308,7 @@ class TrademarkPipeline:
                         "searchTerm": term,
                         "searchBy": search_by,
                         "matchedTerms": [term] if term else [],
+                        "matchedOwner": owner,
                     }
                     added_for_query += 1
                     if added_for_query >= max_results:
@@ -269,6 +348,27 @@ class TrademarkPipeline:
                 )
 
             _run_query(_search_body, term, inp["searchBy"])
+
+        # 3) v3 — bulk owner portfolio watchlist (ownerNames[] queried in the owner field)
+        for owner in inp.get("ownerNames") or []:
+            self.summary["owners"]["queries"] += 1
+            self.summary["uspto"].setdefault("owners", []).append(owner)
+
+            def _owner_body(page_from: int, size: int, _owner: str = owner) -> dict[str, Any]:
+                return build_uspto_search_body(
+                    term=_owner,
+                    search_by="owner",
+                    wordmark_match=inp["wordmarkMatch"],
+                    nice_classes=inp["niceClasses"],
+                    status_filter=inp["statusFilter"],
+                    filed_from=inp["filedFrom"],
+                    filed_to=inp["filedTo"],
+                    page_from=page_from,
+                    page_size=size,
+                    sort_by=inp["sortBy"],
+                )
+
+            _run_query(_owner_body, owner, "owner", owner=owner)
         return docs, meta
 
     # ------------------------------------------------------------------ EUIPO
@@ -315,7 +415,7 @@ class TrademarkPipeline:
         elif inp["sortBy"] == "oldest":
             sort = "applicationDate:asc"
 
-        def _collect(rsql: str, term: str | None, search_by: str | None) -> None:
+        def _collect(rsql: str, term: str | None, search_by: str | None, owner: str | None = None) -> None:
             page = 0
             got = 0
             while got < max_results:
@@ -335,11 +435,14 @@ class TrademarkPipeline:
                             terms = seen[app_no].setdefault("_matchedTerms", [])
                             if term not in terms:
                                 terms.append(term)
+                            if owner and not seen[app_no].get("_matchedOwner"):
+                                seen[app_no]["_matchedOwner"] = owner
                         continue
                     item = dict(item)
                     item["_searchTerm"] = term
                     item["_searchBy"] = search_by
                     item["_matchedTerms"] = [term] if term else []
+                    item["_matchedOwner"] = owner
                     seen[app_no] = item
                     items.append(item)
                     got += 1
@@ -373,6 +476,20 @@ class TrademarkPipeline:
                 filed_to=inp["filedTo"],
             )
             _collect(rsql, term, inp["searchBy"])
+
+        # v3 — bulk owner portfolio watchlist (applicants.name wildcard)
+        for owner in inp.get("ownerNames") or []:
+            self.summary["owners"]["queries"] += 1
+            rsql = build_euipo_rsql(
+                term=owner,
+                search_by="owner",
+                wordmark_match=inp["wordmarkMatch"],
+                nice_classes=inp["niceClasses"],
+                status_filter=inp["statusFilter"],
+                filed_from=inp["filedFrom"],
+                filed_to=inp["filedTo"],
+            )
+            _collect(rsql, owner, "owner", owner=owner)
         return items
 
     # ------------------------------------------------------------------- run
@@ -464,6 +581,7 @@ class TrademarkPipeline:
                     detail,
                     search_term=info.get("searchTerm"),
                     search_by=info.get("searchBy"),
+                    matched_owner=info.get("matchedOwner"),
                     include_history=inp["includeProsecutionHistory"],
                     now=self.now,
                 )
@@ -519,6 +637,7 @@ class TrademarkPipeline:
                         detail,
                         search_term=item.get("_searchTerm"),
                         search_by=item.get("_searchBy"),
+                        matched_owner=item.get("_matchedOwner"),
                         include_history=inp["includeProsecutionHistory"],
                         now=self.now,
                     )
@@ -533,6 +652,32 @@ class TrademarkPipeline:
                     records.append(record)
 
         self.summary["counts"]["recordsMatched"] = len(records)
+
+        # ---- owner watchlist tally (v3) ----
+        if inp.get("ownerNames"):
+            by_owner: dict[str, int] = {owner: 0 for owner in inp["ownerNames"]}
+            for record in records:
+                mo = record.get("matchedOwner")
+                if mo:
+                    by_owner[mo] = by_owner.get(mo, 0) + 1
+            self.summary["owners"]["recordsByOwner"] = by_owner
+
+        # ---- similarity scoring against referenceMark (v3) ----
+        # Independent of clearance/search semantics: it only annotates each matched
+        # trademark record, so the exact/contains/starts_with search contract is unchanged.
+        if inp.get("referenceMark"):
+            ref_classes = list(inp.get("referenceNiceClasses") or [])
+            bands = {"HIGH": 0, "MEDIUM": 0, "LOW": 0}
+            for record in records:
+                apply_similarity(record, inp["referenceMark"], ref_classes)
+                bands[record.get("similarityBand", "LOW")] = bands.get(record.get("similarityBand", "LOW"), 0) + 1
+            self.summary["similarity"] = {
+                "referenceMark": inp["referenceMark"],
+                "referenceNiceClasses": ref_classes,
+                "recordsScored": len(records),
+                "bands": bands,
+                "method": "Jaro-Winkler + Soundex + Nice-class overlap (0-100) — heuristic, not legal advice",
+            }
 
         # ---- clearance screening rows (v2 — one verdict row per term) ----
         clearance_rows: list[dict[str, Any]] = []
@@ -559,25 +704,46 @@ class TrademarkPipeline:
             }
 
         # ---- watch-mode diff ----
+        baseline_applied = False
         if inp["watchMode"]:
             state = None
             if self.kv_get is not None:
                 state = await self.kv_get(inp["stateKey"])
+            # A snapshot exists once a run has written one (updatedAt is set) — even if it
+            # was an empty baseline (0 matches). Only a missing / blank state is a first run.
+            has_snapshot = isinstance(state, dict) and bool(state.get("updatedAt"))
+            first_run = not has_snapshot
+            self.summary["firstRun"] = bool(first_run)
             records, new_state, diff_counts = diff_records(records, state, now=self.now)
             self.summary["counts"].update(diff_counts)
-            if inp["onlyChanges"]:
+            if first_run and inp.get("firstRunMode") == "baseline":
+                # v3 — first-run baseline: store the snapshot only, emit/charge 0 rows.
+                baseline_applied = True
+                self.summary["firstRunBaseline"] = True
+                self.summary["firstRunBaselineSavedCount"] = len(new_state.get("records") or {})
+                self.summary["counts"]["rowsSkippedByFirstRunBaseline"] = len(clearance_rows) + len(records)
+                self.summary["warnings"].append(
+                    f"firstRunMode=baseline: first run saved a baseline snapshot of "
+                    f"{self.summary['firstRunBaselineSavedCount']} record(s) and emitted/charged 0 row(s). "
+                    "Later runs emit only NEW / CHANGED records."
+                )
+            elif inp["onlyChanges"]:
                 records = [r for r in records if r.get("changeType") in ("NEW", "CHANGED")]
             if self.kv_set is not None:
                 await self.kv_set(inp["stateKey"], new_state)
+        elif inp.get("firstRunMode") == "baseline":
+            self.summary["warnings"].append("firstRunMode=baseline applies only with watchMode=true — ignored.")
 
         # ---- emit (clearance verdict rows first, then trademark records) ----
-        emission = clearance_rows + records
+        emission = [] if baseline_applied else (clearance_rows + records)
+        emitted_records: list[dict[str, Any]] = []
         for record in emission:
             if max_rows_per_run is not None and self.summary["counts"]["recordsEmitted"] >= max_rows_per_run:
                 self.summary["counts"]["rowsSkippedByFreeTierCap"] += 1
                 continue
             if self.push_record is not None:
                 await self.push_record(record)
+            emitted_records.append(record)
             self.summary["counts"]["recordsEmitted"] += 1
             if record.get("recordType") == "clearance-summary":
                 self.summary["counts"]["clearanceRowsEmitted"] += 1
@@ -589,7 +755,71 @@ class TrademarkPipeline:
         self.summary["finishedAt"] = utc_now_iso()
         self.summary["durationSeconds"] = round(time.time() - started, 2)
         self.summary["http"] = self.http.stats.as_dict()
+
+        # ---- Slack / webhook notification (v3) — after emission, failure never fails the run ----
+        if inp.get("notifyWebhookUrl"):
+            await self._notify(emitted_records, baseline_applied=baseline_applied)
+
         if self.kv_set is not None:
             await self.kv_set(config.RUN_SUMMARY_KEY, self.summary)
         self.http.close()
         return self.summary
+
+    # ------------------------------------------------------------------ notify
+    async def _notify(self, emitted_records: list[dict[str, Any]], *, baseline_applied: bool = False) -> None:
+        inp = self.inp
+        url = inp["notifyWebhookUrl"]
+        counts = self.summary["counts"]
+        if baseline_applied:
+            new_count, changed_count = 0, 0
+        elif inp["watchMode"]:
+            new_count, changed_count = int(counts.get("new", 0)), int(counts.get("changed", 0))
+        else:
+            new_count = sum(1 for r in emitted_records if r.get("recordType") != "clearance-summary")
+            changed_count = 0
+        changes = new_count + changed_count
+        if inp.get("notifyOnlyOnChanges", True) and changes == 0:
+            self.summary["notification"] = {
+                "attempted": False,
+                "sent": False,
+                "skipped": True,
+                "reason": "notifyOnlyOnChanges is on and this run had 0 NEW/CHANGED records",
+                "changesCount": 0,
+            }
+            return
+        deadlines = (
+            upcoming_deadlines(emitted_records, limit=config.NOTIFY_MAX_DEADLINES)
+            if inp.get("notifyIncludeDeadlines", True)
+            else []
+        )
+        event = "trademark-watch" if inp["watchMode"] else "trademark-run"
+        payload = build_payload(
+            url,
+            event=event,
+            summary=self.summary,
+            new_count=new_count,
+            changed_count=changed_count,
+            deadlines=deadlines,
+            include_deadlines=bool(inp.get("notifyIncludeDeadlines", True)),
+        )
+        sender = self.webhook_sender or (lambda u, p: post_webhook(u, p))
+        try:
+            result = sender(url, payload) or {}
+        except Exception as exc:  # a notification must never fail the run
+            result = {"ok": False, "statusCode": None, "error": f"{type(exc).__name__}: {exc}"}
+        ok = bool(result.get("ok"))
+        self.summary["notification"] = {
+            "attempted": True,
+            "sent": ok,
+            "skipped": False,
+            "statusCode": result.get("statusCode"),
+            "error": result.get("error"),
+            "event": event,
+            "payloadKind": "slack" if is_slack_webhook(url) else "json",
+            "changesCount": changes,
+            "newCount": new_count,
+            "changedCount": changed_count,
+            "deadlinesIncluded": len(deadlines),
+        }
+        if not ok:
+            self.summary["warnings"].append(f"Webhook notification failed: {result.get('error')}")

@@ -373,6 +373,7 @@ def normalize_uspto(
     *,
     search_term: str | None = None,
     search_by: str | None = None,
+    matched_owner: str | None = None,
     include_history: bool = False,
     now: datetime | None = None,
 ) -> dict[str, Any]:
@@ -562,10 +563,14 @@ def normalize_uspto(
         "detailEnriched": detail is not None,
         "sourceUrl": config.USPTO_CASE_URL.format(serial=serial),
         "uiUrl": config.USPTO_UI_URL.format(serial=serial),
+        # v3: keyless public TSDR mark drawing image (verified 2026-12-22: HTTP 200
+        # image/png; 404 when USPTO publishes no image for the serial).
+        "markImageUrl": config.USPTO_MARK_IMAGE_URL.format(serial=serial) if serial else None,
         "dataSources": ["USPTO Trademark Search (tmsearch.uspto.gov)"]
         + (["USPTO TSDR detail (tsdr-api)"] if detail is not None else []),
         "searchTerm": search_term,
         "searchBy": search_by,
+        "matchedOwner": matched_owner,
         "scrapedAt": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "disclaimer": config.DISCLAIMER,
     }
@@ -617,6 +622,7 @@ def normalize_euipo(
     *,
     search_term: str | None = None,
     search_by: str | None = None,
+    matched_owner: str | None = None,
     include_history: bool = False,
     now: datetime | None = None,
 ) -> dict[str, Any]:
@@ -730,9 +736,11 @@ def normalize_euipo(
         "oppositionsCount": len(src.get("oppositions") or []),
         "detailEnriched": detail is not None,
         "sourceUrl": config.EUIPO_UI_URL.format(application_number=app_number),
+        "markImageUrl": None,  # mark image URL is only verified for USPTO TSDR
         "dataSources": ["EUIPO Trademark Search API (official)"],
         "searchTerm": search_term,
         "searchBy": search_by,
+        "matchedOwner": matched_owner,
         "scrapedAt": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "disclaimer": config.DISCLAIMER,
     }

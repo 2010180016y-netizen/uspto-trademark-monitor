@@ -73,6 +73,23 @@
         "8427885"
       ]
     },
+    "ownerName": {
+      "title": "Owner / applicant name (single)",
+      "type": "string",
+      "description": "Optional single owner or applicant name to watch (searched in the owner field). Merged with 'Bulk owner portfolio watchlist' below; duplicates are removed. Each record matched by an owner query carries matchedOwner.",
+      "editor": "textfield",
+      "example": "Nike, Inc."
+    },
+    "ownerNames": {
+      "title": "Bulk owner portfolio watchlist (ownerNames)",
+      "type": "array",
+      "description": "One or more owner / applicant names (your own portfolio and competitor brands) queried in the owner field in one run, de-duplicated by serial / application number. Each record carries matchedOwner so you can tell which watchlist owner it came from. Works with watchMode and stateKey. Combine with searchTerms if you also want wordmark searches.",
+      "editor": "stringList",
+      "example": [
+        "Nike, Inc.",
+        "OpenAI OpCo, LLC"
+      ]
+    },
     "niceClasses": {
       "sectionCaption": "2. Filters",
       "title": "Nice classes",
@@ -119,6 +136,14 @@
       "description": "Optional upper bound on filing/application date, YYYY-MM-DD.",
       "editor": "textfield",
       "example": "2026-12-31"
+    },
+    "newFilingsDays": {
+      "title": "New-filings feed — filed within the last N days",
+      "type": "integer",
+      "description": "Optional 1–365. Sets filedFrom automatically to today minus N days (UTC) so each scheduled run follows the latest filings. An explicit filedFrom takes precedence. Applies to USPTO and EUIPO.",
+      "minimum": 1,
+      "maximum": 365,
+      "unit": "days"
     },
     "offices": {
       "title": "Offices",
@@ -200,6 +225,21 @@
       "default": "trademark-watch-state",
       "editor": "textfield"
     },
+    "firstRunMode": {
+      "title": "First watch run (no previous snapshot)",
+      "type": "string",
+      "enum": [
+        "emitAll",
+        "baseline"
+      ],
+      "enumTitles": [
+        "Emit everything on the first run (default)",
+        "Baseline only — save snapshot, emit/charge 0 rows"
+      ],
+      "default": "emitAll",
+      "editor": "select",
+      "description": "Watch mode only. emitAll keeps the previous behaviour (the first run labels every record NEW and emits it). baseline stores the snapshot on the first run and emits/charges 0 rows, so a new scheduled watch does not start with a one-off charge spike; RUN_SUMMARY.firstRunBaseline is true and firstRunBaselineSavedCount reports how many records were saved."
+    },
     "clearanceMode": {
       "title": "Clearance mode — one verdict row per search term",
       "type": "boolean",
@@ -211,6 +251,42 @@
       "type": "boolean",
       "description": "When on (default), a search term with no matches still writes one summary row with verdict=CLEAR, so a batch of terms stays complete. Turn off when you only want terms with some match. CLEAR rows are billed like any other trademark-record row.",
       "default": true
+    },
+    "referenceMark": {
+      "title": "Reference mark for similarity scoring (optional)",
+      "type": "string",
+      "description": "Optional wordmark to score every matched trademark against: Jaro-Winkler text similarity + Soundex phonetic match + Nice-class overlap → similarityScore (0–100) and similarityBand (HIGH / MEDIUM / LOW) on each trademark record. A transparent heuristic — not a likelihood-of-confusion analysis or legal advice. The search matching itself (contains / exact / starts_with) is unchanged. In clearance mode every topConflicts entry also gets a term-vs-mark similarityScore.",
+      "editor": "textfield",
+      "example": "NIKE MIND"
+    },
+    "referenceNiceClasses": {
+      "title": "Reference Nice classes for similarity scoring",
+      "type": "array",
+      "description": "Optional Nice classes (1–45) of the reference mark used for the Nice-class overlap component. Leave empty to reuse the 'Nice classes' filter above.",
+      "editor": "stringList",
+      "example": [
+        "25",
+        "9"
+      ]
+    },
+    "notifyWebhookUrl": {
+      "title": "Slack / webhook notification URL (optional)",
+      "type": "string",
+      "description": "Optional https URL. After the dataset rows are emitted, one POST is sent: a Slack incoming webhook (hooks.slack.com) receives a Slack text message; any other public https endpoint receives structured JSON (event, runSummary, changesCount, newCount, changedCount, upcomingDeadlines). Only https public hosts are accepted — http, localhost, private IPs and file URLs are rejected (SSRF guard). 10 s timeout, no retries; a failed notification is recorded in RUN_SUMMARY.notification and never fails the run.",
+      "editor": "textfield",
+      "example": "https://hooks.slack.com/services"
+    },
+    "notifyOnlyOnChanges": {
+      "title": "Notify only when something is new or changed",
+      "type": "boolean",
+      "default": true,
+      "description": "When on (default), a watch run with 0 NEW / CHANGED records sends no notification. Turn off to receive a message after every run."
+    },
+    "notifyIncludeDeadlines": {
+      "title": "Include upcoming deadlines in the notification",
+      "type": "boolean",
+      "default": true,
+      "description": "When on (default), the notification lists up to 10 emitted records that carry deadline or risk flags (RENEWAL_DUE_SOON, RENEWAL_OVERDUE, MAINTENANCE_OVERDUE, EXPIRY_SOON, RESPONSE_DUE, OFFICE_ACTION, OPPOSITION_PENDING, OPPOSITION_WINDOW_OPEN)."
     },
     "freeTierMaxResults": {
       "sectionCaption": "6. Plan limits (automatic on the Apify platform)",

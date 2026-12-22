@@ -52,7 +52,7 @@ def test_actor_json_v2_positioning_categories_icon():
     assert (ROOT / ".actor" / "icon.png").exists()
     assert (ROOT / ".actor" / "icon.svg").exists()
     assert (ROOT / ".actor" / actor["changelog"]).resolve().exists()
-    assert actor["version"].startswith("2.")
+    assert actor["version"].startswith("3.")  # v3.0.0 (v2 test updated for the version bump)
 
 
 def test_icon_is_512_square_png():
@@ -114,16 +114,21 @@ def test_listing_guide_v2_seo_mcp_euipo():
     assert "TMview" in guide
     assert "trademark-changed" in guide and "0.003" in guide
     assert "clearance" in guide.lower()
+    for kw in ("similarityScore", "ownerNames", "notifyWebhookUrl", "markImageUrl", "firstRunMode"):
+        assert kw in guide, kw
 
 
-def test_prelaunch_checklist_v2_validation():
+def test_prelaunch_checklist_v3_validation():
     checklist = _text("docs/PRELAUNCH_CHECKLIST.md")
-    assert "81 passed" in checklist
-    assert "trademark-changed" in checklist
+    assert "145 passed" in checklist
     assert "$0.006" in checklist and "$0.003" in checklist
     assert "freeTierMaxResults" in checklist or "free-plan cap" in checklist.lower()
     assert "not legal advice" in checklist.lower()
     assert "TMview" in checklist and "Beta" in checklist
+    # v3 live validation evidence is recorded in the public checklist
+    for kw in ("validation_report_v3.json", "markImageUrl", "referenceMark", "firstRunMode",
+               "notifyWebhookUrl", "ownerNames", "similarityScore"):
+        assert kw in checklist, kw
 
 
 def test_changelog_has_v2_entry():

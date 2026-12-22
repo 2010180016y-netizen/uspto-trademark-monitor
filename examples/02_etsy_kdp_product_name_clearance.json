@@ -1,0 +1,11 @@
+{
+  "searchTerms": ["COZY CROCHET GUIDE", "PIXEL SUDOKU BOOK", "TINY GARDEN PLANNER"],
+  "searchBy": "wordmark",
+  "wordmarkMatch": "contains",
+  "statusFilter": "all",
+  "niceClasses": ["9", "16", "41"],
+  "clearanceMode": true,
+  "includeClearRows": true,
+  "includeDetails": false,
+  "maxResultsPerQuery": 20
+}
