@@ -1,0 +1,103 @@
+{
+  "actor": "trademark-intelligence",
+  "actorVersion": "2.0.0",
+  "startedAt": "2026-12-22T09:15:58Z",
+  "input": {
+    "searchTerms": [
+      "NIKE",
+      "OPENAI"
+    ],
+    "searchBy": "wordmark",
+    "wordmarkMatch": "contains",
+    "serialNumbers": [],
+    "registrationNumbers": [],
+    "euipoNumbers": [],
+    "offices": [
+      "USPTO"
+    ],
+    "niceClasses": [],
+    "statusFilter": "all",
+    "filedFrom": null,
+    "filedTo": null,
+    "maxResultsPerQuery": 5,
+    "includeDetails": true,
+    "includeProsecutionHistory": false,
+    "sortBy": "relevance",
+    "watchMode": false,
+    "onlyChanges": false,
+    "stateKey": "trademark-watch-state",
+    "clearanceMode": false,
+    "includeClearRows": true,
+    "freeTierMaxResults": 15,
+    "requestDelayMs": 350,
+    "maxRetries": 4,
+    "includeRaw": false,
+    "euipoClientId": null,
+    "euipoEnvironment": "production"
+  },
+  "offices": [
+    "USPTO"
+  ],
+  "errors": [],
+  "warnings": [],
+  "uspto": {
+    "searchRequests": 2,
+    "hitsSeen": 181,
+    "detailRequests": 10,
+    "detailErrors": 0,
+    "endpoints": {
+      "searchUrl": "https://tmsearch.uspto.gov/prod-stage-v1-0-0/tmsearch",
+      "detailUrl": "https://tmsearch.uspto.gov/tsdr-api-v1-0-0/tsdr-api?serialNumber=%s"
+    },
+    "terms": [
+      "NIKE",
+      "OPENAI"
+    ]
+  },
+  "euipo": {
+    "enabled": false,
+    "searchRequests": 0,
+    "hitsSeen": 0,
+    "detailRequests": 0
+  },
+  "counts": {
+    "recordsEmitted": 10,
+    "recordsMatched": 10,
+    "clearanceRowsEmitted": 0,
+    "rowsSkippedByFreeTierCap": 0,
+    "new": 0,
+    "changed": 0,
+    "unchanged": 0
+  },
+  "clearance": {
+    "enabled": false,
+    "queries": 0,
+    "rows": 0,
+    "verdicts": {}
+  },
+  "planLimits": {
+    "tier": "local",
+    "isAtHome": false,
+    "userIsPaying": null,
+    "simulated": false,
+    "freeTierCapApplied": false,
+    "freeTierMaxResults": 15,
+    "requestedMaxResultsPerQuery": 5,
+    "effectiveMaxResultsPerQuery": 5,
+    "maxRowsPerRun": null,
+    "rowsEmitted": 10,
+    "rowsSkippedByCap": 0,
+    "reason": "No free-tier cap (local development run, or the user who started the run is on a paid Apify plan).",
+    "capReached": false
+  },
+  "finishedAt": "2026-12-22T09:16:07Z",
+  "durationSeconds": 8.25,
+  "http": {
+    "requests": 13,
+    "retries": 0,
+    "bytesReceived": 277048,
+    "statusCounts": {
+      "200": 13
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "pricingPerEvent": {
+    "actorChargeEvents": {
+      "trademark-record": {
+        "eventTitle": "Trademark record",
+        "eventDescription": "One dataset row: one trademark record from a search / number lookup / watch run (NEW, CHANGED or UNCHANGED when onlyChanges is off), or one clearance summary verdict row (CLEAR, CONFLICT, DEAD_ONLY or REVIEW) in clearance mode. Charged once per emitted row. $0.006 per record ($6 per 1,000).",
+        "eventPriceUsd": 0.006,
+        "isPrimaryEvent": true
+      },
+      "trademark-changed": {
+        "eventTitle": "Watch change record",
+        "eventDescription": "One watch-mode record whose changeType is CHANGED (a status, date, owner or class field changed since the previous run). NEW records, full lookups and clearance verdict rows are charged as trademark-record instead. $0.003 per record ($3 per 1,000).",
+        "eventPriceUsd": 0.003,
+        "isPrimaryEvent": false
+      }
+    }
+  }
+}

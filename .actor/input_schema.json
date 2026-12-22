@@ -1,0 +1,283 @@
+{
+  "title": "Trademark Intelligence — Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchTerms": {
+      "sectionCaption": "1. What to search (USPTO)",
+      "sectionDescription": "Enter one or more words/phrases. United States trademarks are searched through the public USPTO Trademark Search service (no login, no API key). Example: NIKE · OPENAI · 'NIKE AIR'.",
+      "title": "Search terms",
+      "type": "array",
+      "description": "Words or phrases to search in the field chosen below (default: wordmark). Each term is a separate query and the per-term cap applies to each. Leave empty if you only look up numbers.",
+      "editor": "stringList",
+      "prefill": [
+        "NIKE"
+      ],
+      "example": [
+        "NIKE",
+        "OPENAI"
+      ]
+    },
+    "searchBy": {
+      "title": "Search in",
+      "type": "string",
+      "description": "Which field the search terms are matched against: the wordmark (mark text), the owner/applicant name, the goods & services description, or all of them. EUIPO note: the official EUIPO API does not support goods & services text search — EUIPO is skipped in that mode.",
+      "enum": [
+        "wordmark",
+        "owner",
+        "goodsServices",
+        "all"
+      ],
+      "enumTitles": [
+        "Wordmark / mark text",
+        "Owner / applicant name",
+        "Goods & services text (USPTO only)",
+        "All fields"
+      ],
+      "default": "wordmark",
+      "editor": "select"
+    },
+    "wordmarkMatch": {
+      "title": "Wordmark match mode",
+      "type": "string",
+      "description": "How the wordmark is matched: contains (all words in any order), exact phrase, or starts with. Applies when 'Search in' is wordmark (USPTO) or for the EUIPO verbal element.",
+      "enum": [
+        "contains",
+        "exact",
+        "starts_with"
+      ],
+      "enumTitles": [
+        "Contains words",
+        "Exact phrase",
+        "Starts with"
+      ],
+      "default": "contains",
+      "editor": "select"
+    },
+    "serialNumbers": {
+      "title": "USPTO serial numbers (exact lookup)",
+      "type": "array",
+      "description": "One or more 8-digit USPTO serial numbers, e.g. 99505727. Exact lookup, ignores the filters above.",
+      "editor": "stringList",
+      "example": [
+        "99505727",
+        "87178985"
+      ]
+    },
+    "registrationNumbers": {
+      "title": "USPTO registration numbers (exact lookup)",
+      "type": "array",
+      "description": "One or more USPTO registration numbers, e.g. 8427885. Exact lookup, ignores the filters above.",
+      "editor": "stringList",
+      "example": [
+        "8427885"
+      ]
+    },
+    "niceClasses": {
+      "sectionCaption": "2. Filters",
+      "title": "Nice classes",
+      "type": "array",
+      "description": "Restrict to one or more Nice classes (1–45), e.g. 9 for software or 25 for clothing. Leave empty for all classes.",
+      "editor": "stringList",
+      "example": [
+        "9",
+        "25",
+        "42"
+      ]
+    },
+    "statusFilter": {
+      "title": "Status filter",
+      "type": "string",
+      "description": "all = live and dead; live = active applications and registrations; registered = active registrations; pending = live applications not yet registered; dead = abandoned, cancelled, expired or refused.",
+      "enum": [
+        "all",
+        "live",
+        "registered",
+        "pending",
+        "dead"
+      ],
+      "enumTitles": [
+        "All",
+        "Live (applications + registrations)",
+        "Registered only",
+        "Pending applications",
+        "Dead only"
+      ],
+      "default": "all",
+      "editor": "select"
+    },
+    "filedFrom": {
+      "title": "Filed on or after",
+      "type": "string",
+      "description": "Optional lower bound on filing/application date, YYYY-MM-DD.",
+      "editor": "textfield",
+      "example": "2025-01-01"
+    },
+    "filedTo": {
+      "title": "Filed on or before",
+      "type": "string",
+      "description": "Optional upper bound on filing/application date, YYYY-MM-DD.",
+      "editor": "textfield",
+      "example": "2026-12-31"
+    },
+    "offices": {
+      "title": "Offices",
+      "type": "array",
+      "description": "Which registers to search. USPTO works with no setup. EUIPO uses the official EUIPO Trademark Search API and needs your free Client ID/Secret (section 4).",
+      "editor": "stringList",
+      "default": [
+        "USPTO"
+      ],
+      "prefill": [
+        "USPTO"
+      ],
+      "example": [
+        "USPTO",
+        "EUIPO"
+      ]
+    },
+    "maxResultsPerQuery": {
+      "title": "Max results per query",
+      "type": "integer",
+      "description": "Maximum records to collect for each search term (and for the number-lookup batch). This is also your cost ceiling: one pay-per-event charge per emitted record. Default 20 keeps a default run small; raise it when you need an exhaustive dig. USPTO's public index exposes at most 10,000 results per query. On the Apify free plan the run is automatically capped at 'Free-plan max results' rows regardless of this value.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 2000,
+      "unit": "records"
+    },
+    "includeDetails": {
+      "sectionCaption": "3. Detail, output & monitoring",
+      "title": "Fetch detail record for each result",
+      "type": "boolean",
+      "description": "For USPTO: calls the TSDR detail endpoint to add the TM5 status code, maintenance/renewal deadlines, prosecution history summary and proceedings. For EUIPO: calls the detail endpoint to add goods & services, status date, opposition period and renewal status. Turn off for a faster, lighter run (one search request only).",
+      "default": true
+    },
+    "includeProsecutionHistory": {
+      "title": "Include full prosecution history",
+      "type": "boolean",
+      "description": "When details are on, include the full dated prosecution history array (USPTO) or events array (EUIPO) instead of only the summary.",
+      "default": false
+    },
+    "sortBy": {
+      "title": "Sort results by",
+      "type": "string",
+      "description": "relevance (default for keyword search), newest filing date first, or oldest first. Watch mode defaults to newest so new filings appear at the top.",
+      "enum": [
+        "relevance",
+        "newest",
+        "oldest"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Newest filings first",
+        "Oldest filings first"
+      ],
+      "default": "relevance",
+      "editor": "select"
+    },
+    "includeRaw": {
+      "title": "Include raw API payloads",
+      "type": "boolean",
+      "description": "Attach the unmodified source JSON (rawSource / rawDetail) to each record for debugging or further processing. Makes records much larger.",
+      "default": false
+    },
+    "watchMode": {
+      "title": "Watch mode (change detection across runs)",
+      "type": "boolean",
+      "description": "Compare each record with the previous run saved under 'State key' in the key-value store and label it NEW / CHANGED / UNCHANGED (with changedFields). Schedule the Actor (e.g. daily) for monitoring.",
+      "default": false
+    },
+    "onlyChanges": {
+      "title": "Emit only NEW / CHANGED records (watch mode)",
+      "type": "boolean",
+      "description": "With watch mode on, suppress UNCHANGED records so the dataset contains only what changed since the previous run. Charged records are then only the new/changed ones.",
+      "default": false
+    },
+    "stateKey": {
+      "title": "Watch state key (key-value store)",
+      "type": "string",
+      "description": "Name of the key-value store record that keeps the last-seen snapshot. Use different keys for separate watchlists.",
+      "default": "trademark-watch-state",
+      "editor": "textfield"
+    },
+    "clearanceMode": {
+      "title": "Clearance mode — one verdict row per search term",
+      "type": "boolean",
+      "description": "Adds one 'clearance-summary' row per search term with verdict CLEAR (no matches), CONFLICT (identical or closely similar live mark), DEAD_ONLY (dead marks only) or REVIEW (live candidates that need a human look), plus liveMatchesCount, deadMatchesCount, exactMatchesCount and topConflicts. A keyword heuristic — not legal advice. Leave statusFilter at 'all' so dead-only marks can be recognised.",
+      "default": false
+    },
+    "includeClearRows": {
+      "title": "Include CLEAR rows (clearance mode)",
+      "type": "boolean",
+      "description": "When on (default), a search term with no matches still writes one summary row with verdict=CLEAR, so a batch of terms stays complete. Turn off when you only want terms with some match. CLEAR rows are billed like any other trademark-record row.",
+      "default": true
+    },
+    "freeTierMaxResults": {
+      "sectionCaption": "6. Plan limits (automatic on the Apify platform)",
+      "sectionDescription": "Apify does not pay developers for runs started by users on the free plan (APIFY_USER_IS_PAYING != 1 on APIFY_IS_AT_HOME=1). Such runs are automatically capped to this many rows and the same per-query ceiling; the cap is recorded in RUN_SUMMARY.planLimits. Local runs and paid-plan runs are not capped.",
+      "title": "Free-plan max results (rows per run)",
+      "type": "integer",
+      "description": "Hard row cap applied automatically when the Apify platform reports a free-plan user (APIFY_IS_AT_HOME=1 and APIFY_USER_IS_PAYING != 1). Default 15 rows. Local simulation: run with APIFY_USER_IS_PAYING=0.",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 200,
+      "unit": "records"
+    },
+    "euipoClientId": {
+      "sectionCaption": "4. EUIPO official API — BETA (bring your own free official API key)",
+      "sectionDescription": "EU trademarks are read through the official EUIPO Trademark Search API (Beta). It is free of charge, but EUIPO requires an account + registered App + an approved subscription (dev.euipo.europa.eu → Apps → subscribe 'Trademark search'; approval ~1 day sandbox, up to a week+ production). TMview is not supported. Leave empty to use USPTO only.",
+      "title": "EUIPO Client ID",
+      "type": "string",
+      "description": "Client ID of your EUIPO App (dev.euipo.europa.eu → Apps). Sent as the X-IBM-Client-Id header.",
+      "editor": "textfield"
+    },
+    "euipoClientSecret": {
+      "title": "EUIPO Client Secret",
+      "type": "string",
+      "description": "Client Secret of your EUIPO App. Used only to obtain an OAuth2 access token (client_credentials, scope uid).",
+      "editor": "textfield"
+    },
+    "euipoEnvironment": {
+      "title": "EUIPO environment",
+      "type": "string",
+      "description": "production uses api.euipo.europa.eu; sandbox uses api-sandbox.euipo.europa.eu (test data).",
+      "enum": [
+        "production",
+        "sandbox"
+      ],
+      "enumTitles": [
+        "Production",
+        "Sandbox"
+      ],
+      "default": "production",
+      "editor": "select"
+    },
+    "euipoNumbers": {
+      "title": "EUIPO application numbers (exact lookup)",
+      "type": "array",
+      "description": "One or more EUIPO trade mark application numbers (9 digits), e.g. 018000001. Requires EUIPO credentials.",
+      "editor": "stringList",
+      "example": [
+        "018000001"
+      ]
+    },
+    "requestDelayMs": {
+      "sectionCaption": "5. Politeness & retries",
+      "title": "Delay between requests (ms)",
+      "type": "integer",
+      "description": "Minimum pause between requests to the same host. USPTO asks heavy automated users to avoid burdening its systems; the default 350 ms keeps the Actor well below the burst that triggered throttling in testing. EUIPO calls always use at least 1000 ms.",
+      "default": 350,
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "ms"
+    },
+    "maxRetries": {
+      "title": "Max retries per request",
+      "type": "integer",
+      "description": "Retries on HTTP 429/5xx and network errors with exponential backoff (and Retry-After when given).",
+      "default": 4,
+      "minimum": 0,
+      "maximum": 10
+    }
+  }
+}

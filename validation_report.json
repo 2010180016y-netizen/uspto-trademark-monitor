@@ -1,0 +1,580 @@
+{
+  "startedAt": "2026-12-22T09:15:58.899871+00:00",
+  "scenarios": {
+    "A_wordmark_search": {
+      "elapsedSeconds": 8.27,
+      "records": 10,
+      "summary": {
+        "actor": "trademark-intelligence",
+        "actorVersion": "2.0.0",
+        "startedAt": "2026-12-22T09:15:58Z",
+        "input": {
+          "searchTerms": [
+            "NIKE",
+            "OPENAI"
+          ],
+          "searchBy": "wordmark",
+          "wordmarkMatch": "contains",
+          "serialNumbers": [],
+          "registrationNumbers": [],
+          "euipoNumbers": [],
+          "offices": [
+            "USPTO"
+          ],
+          "niceClasses": [],
+          "statusFilter": "all",
+          "filedFrom": null,
+          "filedTo": null,
+          "maxResultsPerQuery": 5,
+          "includeDetails": true,
+          "includeProsecutionHistory": false,
+          "sortBy": "relevance",
+          "watchMode": false,
+          "onlyChanges": false,
+          "stateKey": "trademark-watch-state",
+          "clearanceMode": false,
+          "includeClearRows": true,
+          "freeTierMaxResults": 15,
+          "requestDelayMs": 350,
+          "maxRetries": 4,
+          "includeRaw": false,
+          "euipoClientId": null,
+          "euipoEnvironment": "production"
+        },
+        "offices": [
+          "USPTO"
+        ],
+        "errors": [],
+        "warnings": [],
+        "uspto": {
+          "searchRequests": 2,
+          "hitsSeen": 181,
+          "detailRequests": 10,
+          "detailErrors": 0,
+          "endpoints": {
+            "searchUrl": "https://tmsearch.uspto.gov/prod-stage-v1-0-0/tmsearch",
+            "detailUrl": "https://tmsearch.uspto.gov/tsdr-api-v1-0-0/tsdr-api?serialNumber=%s"
+          },
+          "terms": [
+            "NIKE",
+            "OPENAI"
+          ]
+        },
+        "euipo": {
+          "enabled": false,
+          "searchRequests": 0,
+          "hitsSeen": 0,
+          "detailRequests": 0
+        },
+        "counts": {
+          "recordsEmitted": 10,
+          "recordsMatched": 10,
+          "clearanceRowsEmitted": 0,
+          "rowsSkippedByFreeTierCap": 0,
+          "new": 0,
+          "changed": 0,
+          "unchanged": 0
+        },
+        "clearance": {
+          "enabled": false,
+          "queries": 0,
+          "rows": 0,
+          "verdicts": {}
+        },
+        "planLimits": {
+          "tier": "local",
+          "isAtHome": false,
+          "userIsPaying": null,
+          "simulated": false,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 15,
+          "requestedMaxResultsPerQuery": 5,
+          "effectiveMaxResultsPerQuery": 5,
+          "maxRowsPerRun": null,
+          "rowsEmitted": 10,
+          "rowsSkippedByCap": 0,
+          "reason": "No free-tier cap (local development run, or the user who started the run is on a paid Apify plan).",
+          "capReached": false
+        },
+        "finishedAt": "2026-12-22T09:16:07Z",
+        "durationSeconds": 8.25,
+        "http": {
+          "requests": 13,
+          "retries": 0,
+          "bytesReceived": 277048,
+          "statusCounts": {
+            "200": 13
+          }
+        }
+      },
+      "completeness": {
+        "records": 10,
+        "nonEmpty": {
+          "office": 10,
+          "recordId": 10,
+          "trademarkName": 10,
+          "statusGroup": 10,
+          "statusCode": 10,
+          "statusDetail": 10,
+          "filingDate": 10,
+          "ownerNames": 10,
+          "niceClasses": 10,
+          "goodsAndServices": 10,
+          "sourceUrl": 10,
+          "riskFlags": 10,
+          "riskLevel": 10
+        },
+        "registeredWithRegistrationNumber": 3,
+        "registeredTotal": 3,
+        "detailEnriched": 10,
+        "withRenewalDate": 3,
+        "withRiskFlags": 10,
+        "riskLevelCounts": {
+          "MEDIUM": 5,
+          "HIGH": 4,
+          "LOW": 1
+        }
+      }
+    },
+    "B_serial_lookup": {
+      "elapsedSeconds": 1.83,
+      "records": 2,
+      "serials": [
+        "87178985",
+        "99505727"
+      ],
+      "statuses": [
+        "ABANDONED",
+        "REGISTERED"
+      ],
+      "completeness": {
+        "records": 2,
+        "nonEmpty": {
+          "office": 2,
+          "recordId": 2,
+          "trademarkName": 2,
+          "statusGroup": 2,
+          "statusCode": 2,
+          "statusDetail": 2,
+          "filingDate": 2,
+          "ownerNames": 2,
+          "niceClasses": 2,
+          "goodsAndServices": 2,
+          "sourceUrl": 2,
+          "riskFlags": 2,
+          "riskLevel": 2
+        },
+        "registeredWithRegistrationNumber": 1,
+        "registeredTotal": 1,
+        "detailEnriched": 2,
+        "withRenewalDate": 1,
+        "withRiskFlags": 2,
+        "riskLevelCounts": {
+          "HIGH": 1,
+          "LOW": 1
+        }
+      },
+      "summary": {
+        "actor": "trademark-intelligence",
+        "actorVersion": "2.0.0",
+        "startedAt": "2026-12-22T09:16:07Z",
+        "input": {
+          "searchTerms": [],
+          "searchBy": "wordmark",
+          "wordmarkMatch": "contains",
+          "serialNumbers": [
+            "99505727",
+            "87178985"
+          ],
+          "registrationNumbers": [],
+          "euipoNumbers": [],
+          "offices": [
+            "USPTO"
+          ],
+          "niceClasses": [],
+          "statusFilter": "all",
+          "filedFrom": null,
+          "filedTo": null,
+          "maxResultsPerQuery": 20,
+          "includeDetails": true,
+          "includeProsecutionHistory": false,
+          "sortBy": "relevance",
+          "watchMode": false,
+          "onlyChanges": false,
+          "stateKey": "trademark-watch-state",
+          "clearanceMode": false,
+          "includeClearRows": true,
+          "freeTierMaxResults": 15,
+          "requestDelayMs": 350,
+          "maxRetries": 4,
+          "includeRaw": false,
+          "euipoClientId": null,
+          "euipoEnvironment": "production"
+        },
+        "offices": [
+          "USPTO"
+        ],
+        "errors": [],
+        "warnings": [],
+        "uspto": {
+          "searchRequests": 1,
+          "hitsSeen": 2,
+          "detailRequests": 2,
+          "detailErrors": 0,
+          "endpoints": {
+            "searchUrl": "https://tmsearch.uspto.gov/prod-stage-v1-0-0/tmsearch",
+            "detailUrl": "https://tmsearch.uspto.gov/tsdr-api-v1-0-0/tsdr-api?serialNumber=%s"
+          }
+        },
+        "euipo": {
+          "enabled": false,
+          "searchRequests": 0,
+          "hitsSeen": 0,
+          "detailRequests": 0
+        },
+        "counts": {
+          "recordsEmitted": 2,
+          "recordsMatched": 2,
+          "clearanceRowsEmitted": 0,
+          "rowsSkippedByFreeTierCap": 0,
+          "new": 0,
+          "changed": 0,
+          "unchanged": 0
+        },
+        "clearance": {
+          "enabled": false,
+          "queries": 0,
+          "rows": 0,
+          "verdicts": {}
+        },
+        "planLimits": {
+          "tier": "local",
+          "isAtHome": false,
+          "userIsPaying": null,
+          "simulated": false,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 15,
+          "requestedMaxResultsPerQuery": 20,
+          "effectiveMaxResultsPerQuery": 20,
+          "maxRowsPerRun": null,
+          "rowsEmitted": 2,
+          "rowsSkippedByCap": 0,
+          "reason": "No free-tier cap (local development run, or the user who started the run is on a paid Apify plan).",
+          "capReached": false
+        },
+        "finishedAt": "2026-12-22T09:16:09Z",
+        "durationSeconds": 1.83,
+        "http": {
+          "requests": 4,
+          "retries": 0,
+          "bytesReceived": 14551,
+          "statusCounts": {
+            "200": 4
+          }
+        }
+      }
+    },
+    "C_owner_class_filter": {
+      "elapsedSeconds": 0.48,
+      "records": 3,
+      "allRegisteredInClass25": true,
+      "owners": [
+        [
+          "Nike, Inc."
+        ],
+        [
+          "Nike, Inc."
+        ],
+        [
+          "Nike, Inc."
+        ]
+      ],
+      "completeness": {
+        "records": 3,
+        "nonEmpty": {
+          "office": 3,
+          "recordId": 3,
+          "trademarkName": 3,
+          "statusGroup": 3,
+          "statusCode": 3,
+          "statusDetail": 0,
+          "filingDate": 3,
+          "ownerNames": 3,
+          "niceClasses": 3,
+          "goodsAndServices": 3,
+          "sourceUrl": 3,
+          "riskFlags": 3,
+          "riskLevel": 3
+        },
+        "registeredWithRegistrationNumber": 3,
+        "registeredTotal": 3,
+        "detailEnriched": 0,
+        "withRenewalDate": 0,
+        "withRiskFlags": 3,
+        "riskLevelCounts": {
+          "LOW": 3
+        }
+      },
+      "summary": {
+        "actor": "trademark-intelligence",
+        "actorVersion": "2.0.0",
+        "startedAt": "2026-12-22T09:16:09Z",
+        "input": {
+          "searchTerms": [
+            "Nike, Inc."
+          ],
+          "searchBy": "owner",
+          "wordmarkMatch": "contains",
+          "serialNumbers": [],
+          "registrationNumbers": [],
+          "euipoNumbers": [],
+          "offices": [
+            "USPTO"
+          ],
+          "niceClasses": [
+            "25"
+          ],
+          "statusFilter": "registered",
+          "filedFrom": null,
+          "filedTo": null,
+          "maxResultsPerQuery": 3,
+          "includeDetails": false,
+          "includeProsecutionHistory": false,
+          "sortBy": "newest",
+          "watchMode": false,
+          "onlyChanges": false,
+          "stateKey": "trademark-watch-state",
+          "clearanceMode": false,
+          "includeClearRows": true,
+          "freeTierMaxResults": 15,
+          "requestDelayMs": 350,
+          "maxRetries": 4,
+          "includeRaw": false,
+          "euipoClientId": null,
+          "euipoEnvironment": "production"
+        },
+        "offices": [
+          "USPTO"
+        ],
+        "errors": [],
+        "warnings": [],
+        "uspto": {
+          "searchRequests": 1,
+          "hitsSeen": 182,
+          "detailRequests": 0,
+          "detailErrors": 0,
+          "endpoints": {
+            "searchUrl": "https://tmsearch.uspto.gov/prod-stage-v1-0-0/tmsearch",
+            "detailUrl": "https://tmsearch.uspto.gov/tsdr-api-v1-0-0/tsdr-api?serialNumber=%s"
+          },
+          "terms": [
+            "Nike, Inc."
+          ]
+        },
+        "euipo": {
+          "enabled": false,
+          "searchRequests": 0,
+          "hitsSeen": 0,
+          "detailRequests": 0
+        },
+        "counts": {
+          "recordsEmitted": 3,
+          "recordsMatched": 3,
+          "clearanceRowsEmitted": 0,
+          "rowsSkippedByFreeTierCap": 0,
+          "new": 0,
+          "changed": 0,
+          "unchanged": 0
+        },
+        "clearance": {
+          "enabled": false,
+          "queries": 0,
+          "rows": 0,
+          "verdicts": {}
+        },
+        "planLimits": {
+          "tier": "local",
+          "isAtHome": false,
+          "userIsPaying": null,
+          "simulated": false,
+          "freeTierCapApplied": false,
+          "freeTierMaxResults": 15,
+          "requestedMaxResultsPerQuery": 3,
+          "effectiveMaxResultsPerQuery": 3,
+          "maxRowsPerRun": null,
+          "rowsEmitted": 3,
+          "rowsSkippedByCap": 0,
+          "reason": "No free-tier cap (local development run, or the user who started the run is on a paid Apify plan).",
+          "capReached": false
+        },
+        "finishedAt": "2026-12-22T09:16:09Z",
+        "durationSeconds": 0.48,
+        "http": {
+          "requests": 2,
+          "retries": 0,
+          "bytesReceived": 6953,
+          "statusCounts": {
+            "200": 2
+          }
+        }
+      }
+    },
+    "D_watch_mode": {
+      "elapsedSeconds": 5.89,
+      "firstRunChangeTypes": [
+        "NEW",
+        "NEW",
+        "NEW"
+      ],
+      "secondRunEmittedWithOnlyChanges": 0,
+      "secondRunCounts": {
+        "recordsEmitted": 0,
+        "recordsMatched": 3,
+        "clearanceRowsEmitted": 0,
+        "rowsSkippedByFreeTierCap": 0,
+        "new": 0,
+        "changed": 0,
+        "unchanged": 3
+      },
+      "stateKeyPresent": true,
+      "stateRecords": 3
+    },
+    "D2_watch_changed_regression": {
+      "elapsedSeconds": 2.08,
+      "emittedByOnlyChanges": 1,
+      "changeTypes": [
+        "CHANGED"
+      ],
+      "changedFields": [
+        [
+          "statusGroup"
+        ]
+      ],
+      "previousStatusGroups": [
+        "OPPOSED"
+      ],
+      "chargeEvents": {
+        "trademark-changed": 1
+      },
+      "counts": {
+        "recordsEmitted": 1,
+        "recordsMatched": 3,
+        "clearanceRowsEmitted": 0,
+        "rowsSkippedByFreeTierCap": 0,
+        "new": 0,
+        "changed": 1,
+        "unchanged": 2
+      }
+    },
+    "F_clearance_mode": {
+      "elapsedSeconds": 4.91,
+      "records": 7,
+      "summaryRows": 2,
+      "trademarkRows": 5,
+      "verdicts": [
+        {
+          "NIKE": "CONFLICT"
+        },
+        {
+          "ZXQVK9921TEST": "CLEAR"
+        }
+      ],
+      "clearanceSummary": [
+        {
+          "query": "NIKE",
+          "verdict": "CONFLICT",
+          "liveMatchesCount": 2,
+          "deadMatchesCount": 3,
+          "exactMatchesCount": 5,
+          "topConflictNames": [
+            "NIKE",
+            "NIKE",
+            "NIKE",
+            "NIKE",
+            "NIKE"
+          ],
+          "topConflictSerials": [
+            "75977720",
+            "87295796",
+            "72384625",
+            "74449159",
+            "75187260"
+          ]
+        },
+        {
+          "query": "ZXQVK9921TEST",
+          "verdict": "CLEAR",
+          "liveMatchesCount": 0,
+          "deadMatchesCount": 0,
+          "exactMatchesCount": 0,
+          "topConflictNames": [],
+          "topConflictSerials": []
+        }
+      ],
+      "summary": {
+        "enabled": true,
+        "queries": 2,
+        "rows": 2,
+        "includeClearRows": true,
+        "verdicts": {
+          "CLEAR": 1,
+          "CONFLICT": 1,
+          "DEAD_ONLY": 0,
+          "REVIEW": 0
+        },
+        "method": "keyword heuristic on trademarkName (exact / leading-word / phrase / substring) — not legal advice"
+      }
+    },
+    "G_free_plan_cap_env_simulation": {
+      "elapsedSeconds": 1.1,
+      "recordsEmitted": 3,
+      "planLimits": {
+        "tier": "free",
+        "isAtHome": true,
+        "userIsPaying": false,
+        "simulated": false,
+        "freeTierCapApplied": true,
+        "freeTierMaxResults": 3,
+        "requestedMaxResultsPerQuery": 10,
+        "effectiveMaxResultsPerQuery": 3,
+        "maxRowsPerRun": 3,
+        "rowsEmitted": 3,
+        "rowsSkippedByCap": 3,
+        "reason": "Free-plan user (detected on the Apify platform (APIFY_IS_AT_HOME=1, APIFY_USER_IS_PAYING != 1)): free-plan runs generate no developer revenue (Apify pays developers only for paid-plan runs), so output is capped to 3 row(s) and the per-query ceiling is lowered to 3. Upgrade to a paid Apify plan for full-size runs.",
+        "capReached": true
+      },
+      "warnings": [
+        "Free-plan cap applied: output limited to 3 row(s) and per-query cap 3 (detected on the Apify platform (APIFY_IS_AT_HOME=1, APIFY_USER_IS_PAYING != 1))."
+      ],
+      "counts": {
+        "recordsEmitted": 3,
+        "recordsMatched": 6,
+        "clearanceRowsEmitted": 0,
+        "rowsSkippedByFreeTierCap": 3,
+        "new": 0,
+        "changed": 0,
+        "unchanged": 0
+      }
+    },
+    "E_euipo_without_credentials": {
+      "elapsedSeconds": 0.77,
+      "usptoRecords": 1,
+      "euipo": {
+        "enabled": true,
+        "searchRequests": 0,
+        "hitsSeen": 0,
+        "detailRequests": 0,
+        "skipped": true,
+        "reason": "EUIPO official API needs a free EUIPO Client ID/Secret (dev.euipo.europa.eu). Provide euipoClientId and euipoClientSecret to include EU trademarks."
+      },
+      "warnings": [
+        "EUIPO requested but no credentials supplied — skipped."
+      ]
+    }
+  },
+  "finishedAt": "2026-12-22T09:16:24.241120+00:00",
+  "sampleOutputRecords": 12,
+  "sampleOutputFile": "sample_output.json",
+  "sampleClearanceOutputRecords": 7,
+  "sampleClearanceOutputFile": "sample_clearance_output.json"
+}

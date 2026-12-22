@@ -1,0 +1,874 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "office": {
+        "type": "string",
+        "enum": [
+          "USPTO",
+          "EUIPO",
+          "MULTI"
+        ],
+        "description": "Register that issued the record."
+      },
+      "recordId": {
+        "type": "string",
+        "description": "Stable record identifier: USPTO:<serialNumber> or EUIPO:<applicationNumber>."
+      },
+      "snapshotKey": {
+        "type": "string",
+        "description": "Key used by watch mode to match a record between runs (same as recordId)."
+      },
+      "trademarkName": {
+        "type": "string",
+        "description": "Wordmark / verbal element of the mark."
+      },
+      "statusGroup": {
+        "type": "string",
+        "enum": [
+          "REGISTERED",
+          "PENDING",
+          "PUBLISHED_FOR_OPPOSITION",
+          "OPPOSED",
+          "APPEALED",
+          "CANCELLATION_PENDING",
+          "ABANDONED",
+          "CANCELLED",
+          "EXPIRED",
+          "WITHDRAWN",
+          "REFUSED",
+          "SURRENDERED",
+          "REMOVED_FROM_REGISTER",
+          "DEAD_OTHER"
+        ],
+        "description": "Normalized status group, comparable across offices."
+      },
+      "statusLive": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Whether the mark is alive (true) or dead (false) in the register."
+      },
+      "statusCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "USPTO TM5 status code (e.g. 8 = registered) or EUIPO status enum."
+      },
+      "statusDetail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Office status descriptor, e.g. LIVE/REGISTRATION/Issued and Active."
+      },
+      "statusDescription": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Office wording of the current status."
+      },
+      "serialNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "USPTO serial number (null for EUIPO records)."
+      },
+      "applicationNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Application number (USPTO serial number or EUIPO application number)."
+      },
+      "registrationNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Registration number when registered."
+      },
+      "filingDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Filing / application date (YYYY-MM-DD)."
+      },
+      "registrationDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Registration date (YYYY-MM-DD)."
+      },
+      "publicationDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Publication or publication-for-opposition date (YYYY-MM-DD)."
+      },
+      "statusDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Date of the current status (YYYY-MM-DD)."
+      },
+      "renewalDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Next maintenance/renewal date from USPTO maintenance data (earliestDate), when available."
+      },
+      "nextFormToFile": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "USPTO maintenance form code for the next filing (nextFormToFile, e.g. 8 = Section 8 declaration, 9 = renewal)."
+      },
+      "maintenanceDeadlineWithoutFee": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Latest maintenance deadline without a surcharge (USPTO latestDateWithoutFee)."
+      },
+      "maintenanceDeadlineWithFee": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Latest maintenance deadline with a surcharge (USPTO latestDateWithFee)."
+      },
+      "expiryDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Expiry date (EUIPO)."
+      },
+      "ownerNames": {
+        "type": "array",
+        "description": "Owner / applicant names (public register)."
+      },
+      "owners": {
+        "type": "array",
+        "description": "Owner objects with name, legal entity and address where published."
+      },
+      "attorneyName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "USPTO attorney of record name."
+      },
+      "attorneyEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "USPTO attorney of record email (public correspondence address)."
+      },
+      "representativeNames": {
+        "type": "array",
+        "description": "EUIPO representative names."
+      },
+      "niceClasses": {
+        "type": "array",
+        "description": "Nice classification classes (integers 1–45)."
+      },
+      "goodsAndServices": {
+        "type": "array",
+        "description": "Goods & services wording per class."
+      },
+      "goodsAndServicesByClass": {
+        "type": "array",
+        "description": "Goods & services with class number and first-use dates."
+      },
+      "markType": {
+        "type": [
+          "string",
+          "array",
+          "null"
+        ],
+        "description": "Mark type: USPTO markType list or EUIPO markFeature (WORD, FIGURATIVE, …)."
+      },
+      "markDescription": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Mark description text where published."
+      },
+      "markDisclaimer": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Disclaimer wording recorded inside the mark record, where published."
+      },
+      "designCodes": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "USPTO design search code descriptions."
+      },
+      "filingBasis": {
+        "type": [
+          "array",
+          "string",
+          "null"
+        ],
+        "description": "Filing basis (USPTO: 1(a), 1(b), 44(e)…; EUIPO markBasis)."
+      },
+      "prosecutionSummary": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "Summary of prosecution history: totalEvents, lastEvent, lastEventDate, officeActionEvents, suspensionEvents."
+      },
+      "prosecutionHistory": {
+        "type": "array",
+        "description": "Full dated prosecution history (only when includeProsecutionHistory is on)."
+      },
+      "proceedingsCount": {
+        "type": "integer",
+        "description": "Number of active TTAB proceedings (USPTO); Terminated proceedings are excluded."
+      },
+      "proceedingsTotal": {
+        "type": "integer",
+        "description": "Total TTAB proceedings on file, including terminated ones."
+      },
+      "proceedings": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "USPTO TTAB proceedings (first 5), when published."
+      },
+      "maintenance": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "Raw maintenance block (USPTO) or renewal status (EUIPO)."
+      },
+      "renewalStatus": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "EUIPO renewal status enum, e.g. RENEWAL_PERIOD_OPEN."
+      },
+      "oppositionPeriodStartDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "EUIPO opposition period start (YYYY-MM-DD)."
+      },
+      "oppositionPeriodEndDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "EUIPO opposition period end (YYYY-MM-DD)."
+      },
+      "riskFlags": {
+        "type": "array",
+        "description": "Data-driven risk flags, e.g. RENEWAL_DUE_SOON, OFFICE_ACTION, OPPOSED, ABANDONED, CANCELLED, REGISTERED_ACTIVE, NEW_FILING."
+      },
+      "riskNotes": {
+        "type": "array",
+        "description": "One note per risk flag with reason and date."
+      },
+      "riskLevel": {
+        "type": "string",
+        "enum": [
+          "HIGH",
+          "MEDIUM",
+          "LOW",
+          "NONE"
+        ],
+        "description": "Highest severity implied by the risk flags."
+      },
+      "changeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "NEW",
+          "CHANGED",
+          "UNCHANGED",
+          null
+        ],
+        "description": "Watch mode: NEW / CHANGED / UNCHANGED compared with the previous run."
+      },
+      "changedFields": {
+        "type": "array",
+        "description": "Watch mode: record fields that changed since the previous run."
+      },
+      "previousStatusGroup": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Watch mode: statusGroup in the previous run (only on CHANGED records)."
+      },
+      "previousStatusDescription": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Watch mode: statusDescription in the previous run (only on CHANGED records)."
+      },
+      "fingerprint": {
+        "type": "string",
+        "description": "Short hash of the snapshot fields used for change detection."
+      },
+      "sourceUrl": {
+        "type": "string",
+        "description": "Link to the official record page (USPTO TSDR or EUIPO eSearch)."
+      },
+      "dataSources": {
+        "type": "array",
+        "description": "Endpoints that supplied the record."
+      },
+      "searchTerm": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Input term that produced this record (null for number lookups)."
+      },
+      "searchBy": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Field that was searched (wordmark, owner, goodsServices, all, numberLookup)."
+      },
+      "detailEnriched": {
+        "type": "boolean",
+        "description": "True when the detail endpoint was merged into the record."
+      },
+      "scrapedAt": {
+        "type": "string",
+        "description": "UTC timestamp when the record was collected (ISO 8601)."
+      },
+      "disclaimer": {
+        "type": "string",
+        "description": "Public-register-data disclaimer (not legal advice)."
+      },
+      "drawingCodeDescription": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "USPTO drawing code description (e.g. (4) STANDARD CHARACTER MARK)."
+      },
+      "firstUseAnywhereDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "USPTO first use anywhere date (overall / scope of class detail has per-class dates)."
+      },
+      "firstUseInCommerceDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "USPTO first use in commerce date."
+      },
+      "internationalId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "International (Madrid) registration number linked to the mark, where published."
+      },
+      "priorityDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Priority date (USPTO), YYYY-MM-DD."
+      },
+      "sourceFlags": {
+        "type": "object",
+        "description": "USPTO source-level flags: section8, section15, section12c, assignmentRecorded."
+      },
+      "standardCharacterClaim": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "True when the mark claims standard characters (USPTO)."
+      },
+      "uiUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Link to the mark in the office's search UI (USPTO Trademark Search)."
+      },
+      "usClass": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "USPTO US classification codes (legacy)."
+      },
+      "recordType": {
+        "type": "string",
+        "enum": [
+          "trademark",
+          "clearance-summary"
+        ],
+        "description": "Row kind: 'trademark' = one trademark record; 'clearance-summary' = one clearance verdict row per search term (clearanceMode)."
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Clearance summary: the search term this verdict row answers."
+      },
+      "verdict": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "CLEAR",
+          "CONFLICT",
+          "DEAD_ONLY",
+          "REVIEW",
+          null
+        ],
+        "description": "Clearance summary verdict: CLEAR (no matches), CONFLICT (identical/closely similar live mark), DEAD_ONLY (dead marks only), REVIEW (live candidates need a human look)."
+      },
+      "verdictReason": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Clearance summary: one-line explanation of the verdict."
+      },
+      "offices": {
+        "type": "array",
+        "description": "Clearance summary: registers included in the verdict (USPTO, EUIPO)."
+      },
+      "totalMatchesCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Clearance summary: total matching trademark records for the term (live + dead)."
+      },
+      "liveMatchesCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Clearance summary: matching records that are live (registered or pending application)."
+      },
+      "deadMatchesCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Clearance summary: matching records that are dead (abandoned, cancelled, expired, refused, withdrawn, surrendered, removed)."
+      },
+      "exactMatchesCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Clearance summary: matching records whose mark text is identical to the term (live + dead)."
+      },
+      "exactLiveMatchesCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Clearance summary: live records identical to the term."
+      },
+      "strongSimilarLiveCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Clearance summary: live records similar by word boundary, phrase, token set or leading-word prefix."
+      },
+      "weakSimilarLiveCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Clearance summary: live candidates with only a weak or other-field match."
+      },
+      "cautionFlagCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Clearance summary: live matches carrying caution flags (office action, opposition, suspension, …)."
+      },
+      "pendingLiveMatchesCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Clearance summary: live matches that are still in progress (pending, published for opposition, opposed, appealed, cancellation pending)."
+      },
+      "topConflicts": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Clearance summary: up to 5 conflict candidates — recordId, serialNumber, applicationNumber, trademarkName, statusGroup, statusDescription, statusLive, niceClasses, filingDate, riskFlags, riskLevel, similarity, sourceUrl."
+      },
+      "generatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Clearance summary: UTC timestamp when the verdict row was generated (ISO 8601)."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Trademarks overview",
+      "description": "One row per mark: office, name, normalized status, owner, classes, key dates, risk level and official link.",
+      "transformation": {
+        "fields": [
+          "office",
+          "trademarkName",
+          "statusGroup",
+          "statusLive",
+          "registrationNumber",
+          "serialNumber",
+          "applicationNumber",
+          "ownerNames",
+          "niceClasses",
+          "filingDate",
+          "registrationDate",
+          "renewalDate",
+          "riskLevel",
+          "riskFlags",
+          "changeType",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "office": {
+            "label": "Office",
+            "format": "text"
+          },
+          "trademarkName": {
+            "label": "Mark",
+            "format": "text"
+          },
+          "statusGroup": {
+            "label": "Status",
+            "format": "text"
+          },
+          "statusLive": {
+            "label": "Live?",
+            "format": "boolean"
+          },
+          "registrationNumber": {
+            "label": "Reg. no.",
+            "format": "text"
+          },
+          "serialNumber": {
+            "label": "Serial",
+            "format": "text"
+          },
+          "applicationNumber": {
+            "label": "App. no.",
+            "format": "text"
+          },
+          "ownerNames": {
+            "label": "Owner",
+            "format": "text"
+          },
+          "niceClasses": {
+            "label": "Classes",
+            "format": "text"
+          },
+          "filingDate": {
+            "label": "Filed",
+            "format": "date"
+          },
+          "registrationDate": {
+            "label": "Registered",
+            "format": "date"
+          },
+          "renewalDate": {
+            "label": "Next renewal",
+            "format": "date"
+          },
+          "riskLevel": {
+            "label": "Risk",
+            "format": "text"
+          },
+          "riskFlags": {
+            "label": "Risk flags",
+            "format": "text"
+          },
+          "changeType": {
+            "label": "Change",
+            "format": "text"
+          },
+          "sourceUrl": {
+            "label": "Official record",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "deadlines": {
+      "title": "Renewals & deadlines",
+      "description": "Portfolio-maintenance view: next renewal date, maintenance deadlines and expiry with risk flags.",
+      "transformation": {
+        "fields": [
+          "office",
+          "trademarkName",
+          "registrationNumber",
+          "statusGroup",
+          "registrationDate",
+          "renewalDate",
+          "maintenanceDeadlineWithoutFee",
+          "maintenanceDeadlineWithFee",
+          "expiryDate",
+          "riskLevel",
+          "riskFlags",
+          "ownerNames",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "office": {
+            "label": "Office",
+            "format": "text"
+          },
+          "trademarkName": {
+            "label": "Mark",
+            "format": "text"
+          },
+          "registrationNumber": {
+            "label": "Reg. no.",
+            "format": "text"
+          },
+          "statusGroup": {
+            "label": "Status",
+            "format": "text"
+          },
+          "registrationDate": {
+            "label": "Registered",
+            "format": "date"
+          },
+          "renewalDate": {
+            "label": "Next renewal",
+            "format": "date"
+          },
+          "maintenanceDeadlineWithoutFee": {
+            "label": "Deadline (no fee)",
+            "format": "date"
+          },
+          "maintenanceDeadlineWithFee": {
+            "label": "Deadline (with fee)",
+            "format": "date"
+          },
+          "expiryDate": {
+            "label": "Expiry",
+            "format": "date"
+          },
+          "riskLevel": {
+            "label": "Risk",
+            "format": "text"
+          },
+          "riskFlags": {
+            "label": "Risk flags",
+            "format": "text"
+          },
+          "ownerNames": {
+            "label": "Owner",
+            "format": "text"
+          },
+          "sourceUrl": {
+            "label": "Official record",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "watch": {
+      "title": "Watch changes",
+      "description": "Watch-mode view: what is new or changed since the previous run.",
+      "transformation": {
+        "fields": [
+          "changeType",
+          "changedFields",
+          "office",
+          "trademarkName",
+          "statusGroup",
+          "statusDescription",
+          "previousStatusGroup",
+          "ownerNames",
+          "niceClasses",
+          "filingDate",
+          "riskFlags",
+          "fingerprint",
+          "scrapedAt",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "changeType": {
+            "label": "Change",
+            "format": "text"
+          },
+          "changedFields": {
+            "label": "Changed fields",
+            "format": "text"
+          },
+          "office": {
+            "label": "Office",
+            "format": "text"
+          },
+          "trademarkName": {
+            "label": "Mark",
+            "format": "text"
+          },
+          "statusGroup": {
+            "label": "Status",
+            "format": "text"
+          },
+          "statusDescription": {
+            "label": "Status wording",
+            "format": "text"
+          },
+          "previousStatusGroup": {
+            "label": "Previous status",
+            "format": "text"
+          },
+          "ownerNames": {
+            "label": "Owner",
+            "format": "text"
+          },
+          "niceClasses": {
+            "label": "Classes",
+            "format": "text"
+          },
+          "filingDate": {
+            "label": "Filed",
+            "format": "date"
+          },
+          "riskFlags": {
+            "label": "Risk flags",
+            "format": "text"
+          },
+          "fingerprint": {
+            "label": "Fingerprint",
+            "format": "text"
+          },
+          "scrapedAt": {
+            "label": "Scraped at",
+            "format": "text"
+          },
+          "sourceUrl": {
+            "label": "Official record",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "clearanceSummary": {
+      "title": "Clearance Summary",
+      "description": "One row per search term (clearanceMode): automated CLEAR / CONFLICT / DEAD_ONLY / REVIEW verdict with live/dead/exact match counts and top conflicts. Keyword heuristic — not legal advice.",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "query",
+          "verdict",
+          "verdictReason",
+          "liveMatchesCount",
+          "deadMatchesCount",
+          "exactMatchesCount",
+          "strongSimilarLiveCount",
+          "topConflicts",
+          "disclaimer"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": {
+            "label": "Row type",
+            "format": "text"
+          },
+          "query": {
+            "label": "Search term",
+            "format": "text"
+          },
+          "verdict": {
+            "label": "Verdict",
+            "format": "text"
+          },
+          "verdictReason": {
+            "label": "Reason",
+            "format": "text"
+          },
+          "liveMatchesCount": {
+            "label": "Live matches",
+            "format": "text"
+          },
+          "deadMatchesCount": {
+            "label": "Dead matches",
+            "format": "text"
+          },
+          "exactMatchesCount": {
+            "label": "Exact matches",
+            "format": "text"
+          },
+          "strongSimilarLiveCount": {
+            "label": "Strong similar (live)",
+            "format": "text"
+          },
+          "topConflicts": {
+            "label": "Top conflicts",
+            "format": "text"
+          },
+          "disclaimer": {
+            "label": "Disclaimer (not legal advice)",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

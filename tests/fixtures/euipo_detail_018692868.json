@@ -1,0 +1,47 @@
+{
+  "applicationNumber": "018692868",
+  "applicationLanguage": "EN",
+  "secondLanguage": "ES",
+  "markKind": "INDIVIDUAL",
+  "markFeature": "WORD",
+  "markBasis": "EUTM",
+  "wordMarkSpecification": {"verbalElement": "OPENAI"},
+  "applicants": [
+    {"office": "EM", "identifier": "1442059", "name": "OpenAI OpCo, LLC"}
+  ],
+  "representatives": [
+    {"office": "EM", "identifier": "588921", "name": "Example Trademark Attorneys LLP"}
+  ],
+  "applicationDate": "2023-05-04",
+  "registrationDate": "2024-01-10",
+  "expiryDate": "2033-05-04",
+  "publicationDate": "2024-03-01",
+  "status": "REGISTERED",
+  "statusDate": "2024-03-01",
+  "renewalStatus": "RENEWAL_PERIOD_TO_START",
+  "fastTrackIndicator": false,
+  "oppositionPeriodStartDate": "2024-03-01",
+  "oppositionPeriodEndDate": "2024-06-01",
+  "niceClasses": [9, 42],
+  "goodsAndServices": [
+    {
+      "classNumber": 9,
+      "description": [
+        {"language": "EN", "terms": ["Software for artificial intelligence"]}
+      ]
+    },
+    {
+      "classNumber": 42,
+      "description": [
+        {"language": "EN", "terms": ["Providing online non-downloadable software"]}
+      ]
+    }
+  ],
+  "oppositions": [],
+  "cancellations": [],
+  "decisions": [],
+  "events": [
+    {"date": "2024-03-01", "label": "REGISTRATION", "statusCode": "OK"},
+    {"date": "2023-05-04", "label": "APPLICATION FILED", "statusCode": "OK"}
+  ]
+}

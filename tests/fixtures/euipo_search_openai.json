@@ -1,0 +1,40 @@
+{
+  "trademarks": [
+    {
+      "applicationNumber": "018692868",
+      "applicantReference": "OPENAI-001",
+      "markKind": "INDIVIDUAL",
+      "markFeature": "WORD",
+      "markBasis": "EUTM",
+      "niceClasses": [9, 42],
+      "wordMarkSpecification": {"verbalElement": "OPENAI"},
+      "applicants": [
+        {"office": "EM", "identifier": "1442059", "name": "OpenAI OpCo, LLC"}
+      ],
+      "representatives": [
+        {"office": "EM", "identifier": "588921", "name": "Example Trademark Attorneys LLP"}
+      ],
+      "applicationDate": "2023-05-04",
+      "registrationDate": "2024-01-10",
+      "expiryDate": "2033-05-04",
+      "status": "REGISTERED",
+      "publications": [
+        {"bulletinNumber": "2024/010", "publicationSection": "B.2", "publicationDate": "2024-03-01"}
+      ]
+    },
+    {
+      "applicationNumber": "019000002",
+      "markKind": "INDIVIDUAL",
+      "markFeature": "WORD",
+      "markBasis": "EUTM",
+      "niceClasses": [9],
+      "wordMarkSpecification": {"verbalElement": "OPENAI"},
+      "applicationDate": "2024-06-01",
+      "status": "UNDER_EXAMINATION"
+    }
+  ],
+  "size": 10,
+  "totalElements": 2,
+  "totalPages": 1,
+  "page": 0
+}

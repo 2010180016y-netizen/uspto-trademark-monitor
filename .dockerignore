@@ -1,0 +1,13 @@
+_research
+tests
+sample_output.json
+sample_input.json
+sample_run_summary.json
+sample_clearance_output.json
+validation_report.json
+.local_storage
+.local_storage_*
+CHANGELOG.md
+*.md
+__pycache__
+.pytest_cache

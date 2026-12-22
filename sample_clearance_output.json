@@ -1,0 +1,970 @@
+[
+  {
+    "recordType": "clearance-summary",
+    "office": "USPTO",
+    "recordId": "clearance:NIKE",
+    "query": "NIKE",
+    "searchTerm": "NIKE",
+    "searchBy": "wordmark",
+    "offices": [
+      "USPTO"
+    ],
+    "verdict": "CONFLICT",
+    "verdictReason": "2 live mark(s) are identical or closely similar (exact 2, leading-word/phrase similar 0); 2 live and 3 dead matches in total.",
+    "totalMatchesCount": 5,
+    "liveMatchesCount": 2,
+    "deadMatchesCount": 3,
+    "exactMatchesCount": 5,
+    "exactLiveMatchesCount": 2,
+    "strongSimilarLiveCount": 0,
+    "weakSimilarLiveCount": 0,
+    "cautionFlagCount": 2,
+    "pendingLiveMatchesCount": 0,
+    "topConflicts": [
+      {
+        "recordId": "USPTO:75977720",
+        "office": "USPTO",
+        "serialNumber": "75977720",
+        "applicationNumber": "75977720",
+        "registrationNumber": "2196735",
+        "trademarkName": "NIKE",
+        "statusGroup": "REGISTERED",
+        "statusDescription": "The registration has been renewed.",
+        "statusLive": true,
+        "niceClasses": [
+          14
+        ],
+        "filingDate": "1996-10-24",
+        "registrationDate": "1998-10-13",
+        "riskFlags": [
+          "REGISTERED_ACTIVE",
+          "PROCEEDING_PENDING",
+          "SECTION_8_FILED",
+          "SECTION_15_FILED"
+        ],
+        "riskLevel": "MEDIUM",
+        "similarity": "exact",
+        "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=75977720&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch"
+      },
+      {
+        "recordId": "USPTO:87295796",
+        "office": "USPTO",
+        "serialNumber": "87295796",
+        "applicationNumber": "87295796",
+        "registrationNumber": "5275562",
+        "trademarkName": "NIKE",
+        "statusGroup": "REGISTERED",
+        "statusDescription": "A Sections 8 and 15 combined declaration has been accepted and acknowledged.",
+        "statusLive": true,
+        "niceClasses": [
+          41
+        ],
+        "filingDate": "2017-01-10",
+        "registrationDate": "2017-08-29",
+        "riskFlags": [
+          "REGISTERED_ACTIVE",
+          "PROCEEDING_PENDING",
+          "SECTION_8_FILED",
+          "SECTION_15_FILED"
+        ],
+        "riskLevel": "MEDIUM",
+        "similarity": "exact",
+        "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=87295796&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch"
+      },
+      {
+        "recordId": "USPTO:72384625",
+        "office": "USPTO",
+        "serialNumber": "72384625",
+        "applicationNumber": "72384625",
+        "registrationNumber": "0966001",
+        "trademarkName": "NIKE",
+        "statusGroup": "EXPIRED",
+        "statusDescription": "This registration was not renewed and therefore has expired.",
+        "statusLive": false,
+        "niceClasses": [
+          7,
+          16,
+          20
+        ],
+        "filingDate": "1971-02-23",
+        "registrationDate": "1973-08-14",
+        "riskFlags": [
+          "EXPIRED",
+          "SECTION_8_FILED",
+          "SECTION_15_FILED",
+          "MULTI_CLASS"
+        ],
+        "riskLevel": "HIGH",
+        "similarity": "exact",
+        "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=72384625&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch"
+      },
+      {
+        "recordId": "USPTO:74449159",
+        "office": "USPTO",
+        "serialNumber": "74449159",
+        "applicationNumber": "74449159",
+        "registrationNumber": "1953593",
+        "trademarkName": "NIKE",
+        "statusGroup": "CANCELLED",
+        "statusDescription": "Registration cancelled because registrant did not file an acceptable declaration under Section 8. ",
+        "statusLive": false,
+        "niceClasses": [
+          25
+        ],
+        "filingDate": "1993-10-21",
+        "registrationDate": "1996-01-30",
+        "riskFlags": [
+          "CANCELLED"
+        ],
+        "riskLevel": "HIGH",
+        "similarity": "exact",
+        "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=74449159&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch"
+      },
+      {
+        "recordId": "USPTO:75187260",
+        "office": "USPTO",
+        "serialNumber": "75187260",
+        "applicationNumber": "75187260",
+        "registrationNumber": null,
+        "trademarkName": "NIKE",
+        "statusGroup": "ABANDONED",
+        "statusDescription": "Abandoned because no Statement of Use or Extension Request timely filed after Notice of Allowance was issued.   ",
+        "statusLive": false,
+        "niceClasses": [
+          14
+        ],
+        "filingDate": "1996-10-24",
+        "registrationDate": null,
+        "riskFlags": [
+          "ABANDONED"
+        ],
+        "riskLevel": "HIGH",
+        "similarity": "exact",
+        "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=75187260&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch"
+      }
+    ],
+    "riskFlags": [],
+    "riskNotes": [],
+    "riskLevel": "HIGH",
+    "scrapedAt": "2026-12-22T09:16:22Z",
+    "generatedAt": "2026-12-22T09:16:22Z",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)"
+    ],
+    "disclaimer": "Clearance screening verdict from public register data for information and research only — not legal advice. A CLEAR verdict is not a guarantee of registrability or freedom to use a name; similarity is a keyword heuristic (exact / leading-word / phrase / substring) and is not a likelihood-of-confusion analysis. Always have a trademark attorney review before filing or launching. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API."
+  },
+  {
+    "recordType": "clearance-summary",
+    "office": "USPTO",
+    "recordId": "clearance:ZXQVK9921TEST",
+    "query": "ZXQVK9921TEST",
+    "searchTerm": "ZXQVK9921TEST",
+    "searchBy": "wordmark",
+    "offices": [
+      "USPTO"
+    ],
+    "verdict": "CLEAR",
+    "verdictReason": "No matching marks found for this term (0 live, 0 dead).",
+    "totalMatchesCount": 0,
+    "liveMatchesCount": 0,
+    "deadMatchesCount": 0,
+    "exactMatchesCount": 0,
+    "exactLiveMatchesCount": 0,
+    "strongSimilarLiveCount": 0,
+    "weakSimilarLiveCount": 0,
+    "cautionFlagCount": 0,
+    "pendingLiveMatchesCount": 0,
+    "topConflicts": [],
+    "riskFlags": [],
+    "riskNotes": [],
+    "riskLevel": "NONE",
+    "scrapedAt": "2026-12-22T09:16:22Z",
+    "generatedAt": "2026-12-22T09:16:22Z",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)"
+    ],
+    "disclaimer": "Clearance screening verdict from public register data for information and research only — not legal advice. A CLEAR verdict is not a guarantee of registrability or freedom to use a name; similarity is a keyword heuristic (exact / leading-word / phrase / substring) and is not a likelihood-of-confusion analysis. Always have a trademark attorney review before filing or launching. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API."
+  },
+  {
+    "recordType": "trademark",
+    "office": "USPTO",
+    "recordId": "USPTO:75977720",
+    "snapshotKey": "USPTO:75977720",
+    "trademarkName": "NIKE",
+    "statusGroup": "REGISTERED",
+    "statusLive": true,
+    "statusCode": "8",
+    "statusDetail": "LIVE/REGISTRATION/Issued and Active",
+    "statusDescription": "The registration has been renewed.",
+    "serialNumber": "75977720",
+    "applicationNumber": "75977720",
+    "registrationNumber": "2196735",
+    "filingDate": "1996-10-24",
+    "registrationDate": "1998-10-13",
+    "publicationDate": "1997-11-04",
+    "priorityDate": null,
+    "statusDate": "2018-02-27",
+    "renewalDate": "2027-10-13",
+    "nextFormToFile": 9,
+    "maintenanceDeadlineWithoutFee": "2028-10-13",
+    "maintenanceDeadlineWithFee": "2029-04-13",
+    "expiryDate": null,
+    "ownerNames": [
+      "Nike, Inc."
+    ],
+    "owners": [
+      {
+        "name": "Nike, Inc.",
+        "legalEntity": "CORPORATION",
+        "address": {
+          "street": "One Bowerman Drive",
+          "city": "Beaverton",
+          "region": "OREGON",
+          "postalCode": "970056453",
+          "country": "UNITED STATES"
+        },
+        "citizenship": "UNITED STATES OF AMERICA"
+      }
+    ],
+    "attorneyName": "Jennifer Martin Reynolds",
+    "attorneyEmail": "Nike.Docket@nike.com",
+    "niceClasses": [
+      14
+    ],
+    "goodsAndServices": [
+      "IC 014: timepieces of all types, namely, watches and chronographs."
+    ],
+    "goodsAndServicesByClass": [
+      {
+        "classNumber": 14,
+        "goodsAndServices": "IC 014: timepieces of all types, namely, watches and chronographs.",
+        "firstUseAnywhereDate": "1997-08-26",
+        "firstUseInCommerceDate": "1997-08-26"
+      }
+    ],
+    "markType": [
+      "TRADEMARK"
+    ],
+    "markDescription": null,
+    "designCodes": null,
+    "filingBasis": [
+      "1(a)"
+    ],
+    "drawingCodeDescription": "(1) TYPED DRAWING",
+    "standardCharacterClaim": false,
+    "markDisclaimer": null,
+    "firstUseAnywhereDate": "1997-08-26",
+    "firstUseInCommerceDate": "1997-08-26",
+    "usClass": [
+      "027 050 028 002."
+    ],
+    "prosecutionSummary": {
+      "totalEvents": 143,
+      "lastEvent": "NOTICE OF SUIT",
+      "lastEventDate": "2026-05-21",
+      "officeActionEvents": 1,
+      "suspensionEvents": 0
+    },
+    "proceedingsCount": 3,
+    "proceedingsTotal": 23,
+    "proceedings": [
+      {
+        "proceedingNumber": "91310470",
+        "filingDate": "2026-09-17",
+        "status": "Pending",
+        "statusDate": "2026-09-17",
+        "plaintiffs": [
+          "Nike, Inc."
+        ],
+        "defendants": [
+          "HarbisonWalker International, Inc."
+        ],
+        "applicants": [],
+        "registrants": []
+      },
+      {
+        "proceedingNumber": "91301430",
+        "filingDate": "2025-08-29",
+        "status": "Consolidated/Child Case",
+        "statusDate": "2025-10-03",
+        "plaintiffs": [
+          "Nike, Inc."
+        ],
+        "defendants": [
+          "SHIFT UP Corporation"
+        ],
+        "applicants": [],
+        "registrants": []
+      },
+      {
+        "proceedingNumber": "91292112",
+        "filingDate": "2024-06-07",
+        "status": "Pending",
+        "statusDate": "2025-06-25",
+        "plaintiffs": [
+          "Nike, Inc."
+        ],
+        "defendants": [
+          "Shift Up Corporation"
+        ],
+        "applicants": [],
+        "registrants": []
+      }
+    ],
+    "maintenance": {
+      "cancelledOrExpired": false,
+      "cancelled": false,
+      "filed66a": false,
+      "sect15ack": true,
+      "nextFormToFile": 9,
+      "earliestDate": "2027-10-13",
+      "latestDateWithoutFee": "2028-10-13",
+      "latestDateWithFee": "2029-04-13",
+      "responseToOfficeActionIsDue": false,
+      "lastRenewalFiledNotProcessed": false,
+      "lastRenewalFormProcessed": 89,
+      "lastRenewalFormFiledNotProcessed": 0
+    },
+    "sourceFlags": {
+      "section8": true,
+      "section15": true,
+      "section12c": false,
+      "assignmentRecorded": false
+    },
+    "internationalId": null,
+    "detailEnriched": true,
+    "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=75977720&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch",
+    "uiUrl": "https://tmsearch.uspto.gov/search/search-results/75977720",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)",
+      "USPTO TSDR detail (tsdr-api)"
+    ],
+    "searchTerm": "NIKE",
+    "searchBy": "wordmark",
+    "scrapedAt": "2026-12-22T09:16:19Z",
+    "disclaimer": "Public register data for information and research only — not legal advice. Verify with the official register before acting. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API under EUIPO API Conditions of Use.",
+    "riskFlags": [
+      "REGISTERED_ACTIVE",
+      "PROCEEDING_PENDING",
+      "SECTION_8_FILED",
+      "SECTION_15_FILED"
+    ],
+    "riskNotes": [
+      {
+        "code": "REGISTERED_ACTIVE",
+        "reason": "Registered and active"
+      },
+      {
+        "code": "PROCEEDING_PENDING",
+        "reason": "3 active TTAB/proceeding record(s) on file"
+      },
+      {
+        "code": "SECTION_8_FILED",
+        "reason": "USPTO record shows a Section 8 declaration entry"
+      },
+      {
+        "code": "SECTION_15_FILED",
+        "reason": "USPTO record shows a Section 15 declaration entry"
+      }
+    ],
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "recordType": "trademark",
+    "office": "USPTO",
+    "recordId": "USPTO:72384625",
+    "snapshotKey": "USPTO:72384625",
+    "trademarkName": "NIKE",
+    "statusGroup": "EXPIRED",
+    "statusLive": false,
+    "statusCode": "14",
+    "statusDetail": "DEAD/REGISTRATION/Expired",
+    "statusDescription": "This registration was not renewed and therefore has expired.",
+    "serialNumber": "72384625",
+    "applicationNumber": "72384625",
+    "registrationNumber": "0966001",
+    "filingDate": "1971-02-23",
+    "registrationDate": "1973-08-14",
+    "publicationDate": null,
+    "priorityDate": null,
+    "statusDate": "1994-05-23",
+    "renewalDate": null,
+    "nextFormToFile": 0,
+    "maintenanceDeadlineWithoutFee": null,
+    "maintenanceDeadlineWithFee": null,
+    "expiryDate": null,
+    "ownerNames": [
+      "DOMKRAFTAKTIEBOLAGET NIKE"
+    ],
+    "owners": [
+      {
+        "name": "DOMKRAFTAKTIEBOLAGET NIKE",
+        "legalEntity": "CORPORATION",
+        "address": {
+          "street": "KUNGSGATAN 70",
+          "city": "ESKILSTUNA",
+          "region": null,
+          "postalCode": "",
+          "country": "SWEDEN"
+        },
+        "citizenship": "SWEDEN"
+      }
+    ],
+    "attorneyName": null,
+    "attorneyEmail": null,
+    "niceClasses": [
+      7,
+      16,
+      20
+    ],
+    "goodsAndServices": [
+      "IC 023: MECHANICAL AND HYDRAULIC LIFTING JACKS, HYDRAULIC PISTONS, HYDRAULIC PRESSES, HYDRAULIC BODY STRAIGHTENING EQUIPMENT, BODY SERVICE TOOLS, HANDDRIVEN AND MOTOR-DRIVEN HIGH PRESSURE PUMPS.",
+      "IC 026: DRAFTING TABLES.",
+      "IC 032: BARBER CHAIRS."
+    ],
+    "goodsAndServicesByClass": [
+      {
+        "classNumber": 7,
+        "goodsAndServices": "IC 023: MECHANICAL AND HYDRAULIC LIFTING JACKS, HYDRAULIC PISTONS, HYDRAULIC PRESSES, HYDRAULIC BODY STRAIGHTENING EQUIPMENT, BODY SERVICE TOOLS, HANDDRIVEN AND MOTOR-DRIVEN HIGH PRESSURE PUMPS.",
+        "firstUseAnywhereDate": null,
+        "firstUseInCommerceDate": "1953-01-16"
+      },
+      {
+        "classNumber": 16,
+        "goodsAndServices": "IC 026: DRAFTING TABLES.",
+        "firstUseAnywhereDate": null,
+        "firstUseInCommerceDate": "1953-01-16"
+      },
+      {
+        "classNumber": 20,
+        "goodsAndServices": "IC 032: BARBER CHAIRS.",
+        "firstUseAnywhereDate": null,
+        "firstUseInCommerceDate": "1953-01-16"
+      }
+    ],
+    "markType": [
+      "TRADEMARK"
+    ],
+    "markDescription": null,
+    "designCodes": null,
+    "filingBasis": [
+      "1(a)"
+    ],
+    "drawingCodeDescription": "(1) TYPED DRAWING",
+    "standardCharacterClaim": false,
+    "markDisclaimer": null,
+    "firstUseAnywhereDate": "1941-06-30",
+    "firstUseInCommerceDate": "1953-01-16",
+    "usClass": [
+      "US 026",
+      "US 023",
+      "US 032"
+    ],
+    "prosecutionSummary": {
+      "totalEvents": 2,
+      "lastEvent": "EXPIRED SEC. 9",
+      "lastEventDate": "1994-05-23",
+      "officeActionEvents": 0,
+      "suspensionEvents": 0
+    },
+    "proceedingsCount": 0,
+    "proceedingsTotal": 0,
+    "proceedings": null,
+    "maintenance": {
+      "cancelledOrExpired": true,
+      "cancelled": false,
+      "filed66a": false,
+      "sect15ack": true,
+      "nextFormToFile": 0,
+      "earliestDate": null,
+      "latestDateWithoutFee": null,
+      "latestDateWithFee": null,
+      "responseToOfficeActionIsDue": false,
+      "lastRenewalFiledNotProcessed": false,
+      "lastRenewalFormProcessed": 0,
+      "lastRenewalFormFiledNotProcessed": 0
+    },
+    "sourceFlags": {
+      "section8": true,
+      "section15": true,
+      "section12c": false,
+      "assignmentRecorded": false
+    },
+    "internationalId": null,
+    "detailEnriched": true,
+    "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=72384625&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch",
+    "uiUrl": "https://tmsearch.uspto.gov/search/search-results/72384625",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)",
+      "USPTO TSDR detail (tsdr-api)"
+    ],
+    "searchTerm": "NIKE",
+    "searchBy": "wordmark",
+    "scrapedAt": "2026-12-22T09:16:20Z",
+    "disclaimer": "Public register data for information and research only — not legal advice. Verify with the official register before acting. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API under EUIPO API Conditions of Use.",
+    "riskFlags": [
+      "EXPIRED",
+      "SECTION_8_FILED",
+      "SECTION_15_FILED",
+      "MULTI_CLASS"
+    ],
+    "riskNotes": [
+      {
+        "code": "EXPIRED",
+        "reason": "This registration was not renewed and therefore has expired."
+      },
+      {
+        "code": "SECTION_8_FILED",
+        "reason": "USPTO record shows a Section 8 declaration entry"
+      },
+      {
+        "code": "SECTION_15_FILED",
+        "reason": "USPTO record shows a Section 15 declaration entry"
+      },
+      {
+        "code": "MULTI_CLASS",
+        "reason": "3 Nice classes"
+      }
+    ],
+    "riskLevel": "HIGH"
+  },
+  {
+    "recordType": "trademark",
+    "office": "USPTO",
+    "recordId": "USPTO:74449159",
+    "snapshotKey": "USPTO:74449159",
+    "trademarkName": "NIKE",
+    "statusGroup": "CANCELLED",
+    "statusLive": false,
+    "statusCode": "12",
+    "statusDetail": "DEAD/REGISTRATION/Cancelled/Invalidated",
+    "statusDescription": "Registration cancelled because registrant did not file an acceptable declaration under Section 8. ",
+    "serialNumber": "74449159",
+    "applicationNumber": "74449159",
+    "registrationNumber": "1953593",
+    "filingDate": "1993-10-21",
+    "registrationDate": "1996-01-30",
+    "publicationDate": "1994-12-27",
+    "priorityDate": null,
+    "statusDate": "2002-11-05",
+    "renewalDate": null,
+    "nextFormToFile": 0,
+    "maintenanceDeadlineWithoutFee": null,
+    "maintenanceDeadlineWithFee": null,
+    "expiryDate": null,
+    "ownerNames": [
+      "BRS, Inc."
+    ],
+    "owners": [
+      {
+        "name": "BRS, Inc.",
+        "legalEntity": "CORPORATION",
+        "address": {
+          "street": "One Bowerman Drive",
+          "city": "Beaverton",
+          "region": "OREGON",
+          "postalCode": "97005",
+          "country": "UNITED STATES"
+        },
+        "citizenship": "UNITED STATES OF AMERICA"
+      }
+    ],
+    "attorneyName": "Kathy J. McKnight",
+    "attorneyEmail": null,
+    "niceClasses": [
+      25
+    ],
+    "goodsAndServices": [
+      "IC 025: footwear."
+    ],
+    "goodsAndServicesByClass": [
+      {
+        "classNumber": 25,
+        "goodsAndServices": "IC 025: footwear.",
+        "firstUseAnywhereDate": "1994-10-04",
+        "firstUseInCommerceDate": "1994-10-04"
+      }
+    ],
+    "markType": [
+      "TRADEMARK"
+    ],
+    "markDescription": null,
+    "designCodes": [
+      "20.03.06 - Address labels; Hang tags; Identification tags; Labels; Tags (paper)",
+      "26.17.09 - Bands, curved; Bars, curved; Curved line(s), band(s) or bar(s); Lines, curved"
+    ],
+    "filingBasis": [
+      "1(a)"
+    ],
+    "drawingCodeDescription": "(3) DESIGN PLUS WORDS, LETTERS, AND/OR NUMBERS",
+    "standardCharacterClaim": false,
+    "markDisclaimer": null,
+    "firstUseAnywhereDate": "1994-10-04",
+    "firstUseInCommerceDate": "1994-10-04",
+    "usClass": [
+      "039 022."
+    ],
+    "prosecutionSummary": {
+      "totalEvents": 18,
+      "lastEvent": "CANCELLED SEC. 8 (6-YR)",
+      "lastEventDate": "2002-11-05",
+      "officeActionEvents": 1,
+      "suspensionEvents": 0
+    },
+    "proceedingsCount": 0,
+    "proceedingsTotal": 0,
+    "proceedings": null,
+    "maintenance": {
+      "cancelledOrExpired": true,
+      "cancelled": true,
+      "filed66a": false,
+      "sect15ack": false,
+      "nextFormToFile": 0,
+      "earliestDate": null,
+      "latestDateWithoutFee": null,
+      "latestDateWithFee": null,
+      "responseToOfficeActionIsDue": false,
+      "lastRenewalFiledNotProcessed": false,
+      "lastRenewalFormProcessed": 0,
+      "lastRenewalFormFiledNotProcessed": 0
+    },
+    "sourceFlags": {
+      "section8": false,
+      "section15": false,
+      "section12c": false,
+      "assignmentRecorded": false
+    },
+    "internationalId": null,
+    "detailEnriched": true,
+    "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=74449159&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch",
+    "uiUrl": "https://tmsearch.uspto.gov/search/search-results/74449159",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)",
+      "USPTO TSDR detail (tsdr-api)"
+    ],
+    "searchTerm": "NIKE",
+    "searchBy": "wordmark",
+    "scrapedAt": "2026-12-22T09:16:21Z",
+    "disclaimer": "Public register data for information and research only — not legal advice. Verify with the official register before acting. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API under EUIPO API Conditions of Use.",
+    "riskFlags": [
+      "CANCELLED"
+    ],
+    "riskNotes": [
+      {
+        "code": "CANCELLED",
+        "reason": "Registration cancelled because registrant did not file an acceptable declaration under Section 8. "
+      }
+    ],
+    "riskLevel": "HIGH"
+  },
+  {
+    "recordType": "trademark",
+    "office": "USPTO",
+    "recordId": "USPTO:87295796",
+    "snapshotKey": "USPTO:87295796",
+    "trademarkName": "NIKE",
+    "statusGroup": "REGISTERED",
+    "statusLive": true,
+    "statusCode": "8",
+    "statusDetail": "LIVE/REGISTRATION/Issued and Active",
+    "statusDescription": "A Sections 8 and 15 combined declaration has been accepted and acknowledged.",
+    "serialNumber": "87295796",
+    "applicationNumber": "87295796",
+    "registrationNumber": "5275562",
+    "filingDate": "2017-01-10",
+    "registrationDate": "2017-08-29",
+    "publicationDate": "2017-06-13",
+    "priorityDate": null,
+    "statusDate": "2023-03-16",
+    "renewalDate": "2027-08-30",
+    "nextFormToFile": 89,
+    "maintenanceDeadlineWithoutFee": "2027-08-30",
+    "maintenanceDeadlineWithFee": "2028-02-29",
+    "expiryDate": null,
+    "ownerNames": [
+      "Nike, Inc."
+    ],
+    "owners": [
+      {
+        "name": "Nike, Inc.",
+        "legalEntity": "CORPORATION",
+        "address": {
+          "street": "One Bowerman Drive",
+          "city": "Beaverton",
+          "region": "OREGON",
+          "postalCode": "970056453",
+          "country": "UNITED STATES"
+        },
+        "citizenship": "UNITED STATES OF AMERICA"
+      }
+    ],
+    "attorneyName": "Jennifer Martin Reynolds",
+    "attorneyEmail": "Nike.Docket@nike.com",
+    "niceClasses": [
+      41
+    ],
+    "goodsAndServices": [
+      "IC 041: Entertainment services in the nature of organizing sporting events of all types, namely, contests, clinics, camps, tournaments and exhibitions."
+    ],
+    "goodsAndServicesByClass": [
+      {
+        "classNumber": 41,
+        "goodsAndServices": "IC 041: Entertainment services in the nature of organizing sporting events of all types, namely, contests, clinics, camps, tournaments and exhibitions.",
+        "firstUseAnywhereDate": "2014-10-01",
+        "firstUseInCommerceDate": "2014-10-01"
+      }
+    ],
+    "markType": [
+      "SERVICE MARK"
+    ],
+    "markDescription": null,
+    "designCodes": null,
+    "filingBasis": [
+      "1(a)"
+    ],
+    "drawingCodeDescription": "(4) STANDARD CHARACTER MARK",
+    "standardCharacterClaim": true,
+    "markDisclaimer": null,
+    "firstUseAnywhereDate": "2014-10-01",
+    "firstUseInCommerceDate": "2014-10-01",
+    "usClass": [
+      "101 100 107."
+    ],
+    "prosecutionSummary": {
+      "totalEvents": 32,
+      "lastEvent": "NOTICE OF ACCEPTANCE OF SEC. 8 & 15 - E-MAILED",
+      "lastEventDate": "2023-03-16",
+      "officeActionEvents": 3,
+      "suspensionEvents": 0
+    },
+    "proceedingsCount": 3,
+    "proceedingsTotal": 19,
+    "proceedings": [
+      {
+        "proceedingNumber": "91310470",
+        "filingDate": "2026-09-17",
+        "status": "Pending",
+        "statusDate": "2026-09-17",
+        "plaintiffs": [
+          "Nike, Inc."
+        ],
+        "defendants": [
+          "HarbisonWalker International, Inc."
+        ],
+        "applicants": [],
+        "registrants": []
+      },
+      {
+        "proceedingNumber": "91301430",
+        "filingDate": "2025-08-29",
+        "status": "Consolidated/Child Case",
+        "statusDate": "2025-10-03",
+        "plaintiffs": [
+          "Nike, Inc."
+        ],
+        "defendants": [
+          "SHIFT UP Corporation"
+        ],
+        "applicants": [],
+        "registrants": []
+      },
+      {
+        "proceedingNumber": "91292112",
+        "filingDate": "2024-06-07",
+        "status": "Pending",
+        "statusDate": "2025-06-25",
+        "plaintiffs": [
+          "Nike, Inc."
+        ],
+        "defendants": [
+          "Shift Up Corporation"
+        ],
+        "applicants": [],
+        "registrants": []
+      }
+    ],
+    "maintenance": {
+      "cancelledOrExpired": false,
+      "cancelled": false,
+      "filed66a": false,
+      "sect15ack": true,
+      "nextFormToFile": 89,
+      "earliestDate": null,
+      "latestDateWithoutFee": "2027-08-30",
+      "latestDateWithFee": "2028-02-29",
+      "responseToOfficeActionIsDue": false,
+      "lastRenewalFiledNotProcessed": false,
+      "lastRenewalFormProcessed": 8,
+      "lastRenewalFormFiledNotProcessed": 0
+    },
+    "sourceFlags": {
+      "section8": true,
+      "section15": true,
+      "section12c": false,
+      "assignmentRecorded": false
+    },
+    "internationalId": null,
+    "detailEnriched": true,
+    "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=87295796&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch",
+    "uiUrl": "https://tmsearch.uspto.gov/search/search-results/87295796",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)",
+      "USPTO TSDR detail (tsdr-api)"
+    ],
+    "searchTerm": "NIKE",
+    "searchBy": "wordmark",
+    "scrapedAt": "2026-12-22T09:16:21Z",
+    "disclaimer": "Public register data for information and research only — not legal advice. Verify with the official register before acting. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API under EUIPO API Conditions of Use.",
+    "riskFlags": [
+      "REGISTERED_ACTIVE",
+      "PROCEEDING_PENDING",
+      "SECTION_8_FILED",
+      "SECTION_15_FILED"
+    ],
+    "riskNotes": [
+      {
+        "code": "REGISTERED_ACTIVE",
+        "reason": "Registered and active"
+      },
+      {
+        "code": "PROCEEDING_PENDING",
+        "reason": "3 active TTAB/proceeding record(s) on file"
+      },
+      {
+        "code": "SECTION_8_FILED",
+        "reason": "USPTO record shows a Section 8 declaration entry"
+      },
+      {
+        "code": "SECTION_15_FILED",
+        "reason": "USPTO record shows a Section 15 declaration entry"
+      }
+    ],
+    "riskLevel": "MEDIUM"
+  },
+  {
+    "recordType": "trademark",
+    "office": "USPTO",
+    "recordId": "USPTO:75187260",
+    "snapshotKey": "USPTO:75187260",
+    "trademarkName": "NIKE",
+    "statusGroup": "ABANDONED",
+    "statusLive": false,
+    "statusCode": "10",
+    "statusDetail": "DEAD/APPLICATION/Refused/Dismissed or Invalidated",
+    "statusDescription": "Abandoned because no Statement of Use or Extension Request timely filed after Notice of Allowance was issued.   ",
+    "serialNumber": "75187260",
+    "applicationNumber": "75187260",
+    "registrationNumber": null,
+    "filingDate": "1996-10-24",
+    "registrationDate": null,
+    "publicationDate": "1997-11-04",
+    "priorityDate": null,
+    "statusDate": "1999-01-28",
+    "renewalDate": null,
+    "nextFormToFile": 0,
+    "maintenanceDeadlineWithoutFee": null,
+    "maintenanceDeadlineWithFee": null,
+    "expiryDate": null,
+    "ownerNames": [
+      "Nike, Inc."
+    ],
+    "owners": [
+      {
+        "name": "Nike, Inc.",
+        "legalEntity": "CORPORATION",
+        "address": {
+          "street": "One Bowerman Drive",
+          "city": "Beaverton",
+          "region": "OREGON",
+          "postalCode": "97005",
+          "country": "UNITED STATES"
+        },
+        "citizenship": "UNITED STATES OF AMERICA"
+      }
+    ],
+    "attorneyName": "KATHY J MCKNIGHT",
+    "attorneyEmail": null,
+    "niceClasses": [
+      14
+    ],
+    "goodsAndServices": [
+      "IC 014: timepieces of all types, namely, stopwatches, radial link watches; jewelry."
+    ],
+    "goodsAndServicesByClass": [
+      {
+        "classNumber": 14,
+        "goodsAndServices": "IC 014: timepieces of all types, namely, stopwatches, radial link watches; jewelry.",
+        "firstUseAnywhereDate": null,
+        "firstUseInCommerceDate": null
+      }
+    ],
+    "markType": [
+      "TRADEMARK"
+    ],
+    "markDescription": null,
+    "designCodes": null,
+    "filingBasis": [
+      "1(b)"
+    ],
+    "drawingCodeDescription": "(1) TYPED DRAWING",
+    "standardCharacterClaim": false,
+    "markDisclaimer": null,
+    "firstUseAnywhereDate": null,
+    "firstUseInCommerceDate": null,
+    "usClass": [
+      "027 050 028 002."
+    ],
+    "prosecutionSummary": {
+      "totalEvents": 14,
+      "lastEvent": "ABANDONMENT - NO USE STATEMENT FILED",
+      "lastEventDate": "1999-04-15",
+      "officeActionEvents": 1,
+      "suspensionEvents": 0
+    },
+    "proceedingsCount": 0,
+    "proceedingsTotal": 0,
+    "proceedings": null,
+    "maintenance": {
+      "cancelledOrExpired": false,
+      "cancelled": false,
+      "filed66a": false,
+      "sect15ack": false,
+      "nextFormToFile": 0,
+      "earliestDate": null,
+      "latestDateWithoutFee": null,
+      "latestDateWithFee": null,
+      "responseToOfficeActionIsDue": false,
+      "lastRenewalFiledNotProcessed": false,
+      "lastRenewalFormProcessed": 0,
+      "lastRenewalFormFiledNotProcessed": 0
+    },
+    "sourceFlags": {
+      "section8": false,
+      "section15": false,
+      "section12c": false,
+      "assignmentRecorded": false
+    },
+    "internationalId": null,
+    "detailEnriched": true,
+    "sourceUrl": "https://tsdr.uspto.gov/#caseNumber=75187260&caseSearchType=US_APPLICATION&caseType=DEFAULT&searchType=statusSearch",
+    "uiUrl": "https://tmsearch.uspto.gov/search/search-results/75187260",
+    "dataSources": [
+      "USPTO Trademark Search (tmsearch.uspto.gov)",
+      "USPTO TSDR detail (tsdr-api)"
+    ],
+    "searchTerm": "NIKE",
+    "searchBy": "wordmark",
+    "scrapedAt": "2026-12-22T09:16:22Z",
+    "disclaimer": "Public register data for information and research only — not legal advice. Verify with the official register before acting. USPTO data is a U.S. Government work in the public domain (17 U.S.C. §105); source acknowledged: United States Patent and Trademark Office (USPTO). EUIPO data via the official EUIPO Trademark Search API under EUIPO API Conditions of Use.",
+    "riskFlags": [
+      "ABANDONED"
+    ],
+    "riskNotes": [
+      {
+        "code": "ABANDONED",
+        "reason": "Abandoned because no Statement of Use or Extension Request timely filed after Notice of Allowance was issued.   "
+      }
+    ],
+    "riskLevel": "HIGH"
+  }
+]

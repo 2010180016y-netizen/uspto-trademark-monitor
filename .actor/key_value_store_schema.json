@@ -1,0 +1,16 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Trademark Intelligence — key-value store",
+  "collections": {
+    "summary": {
+      "title": "Run summary",
+      "description": "Counts, endpoint discovery result, per-office errors, HTTP stats and timing of the run (key RUN_SUMMARY).",
+      "key": "RUN_SUMMARY"
+    },
+    "watchState": {
+      "title": "Watch state",
+      "description": "Snapshot of fingerprints from the previous run, used for NEW/CHANGED/UNCHANGED detection in watch mode (default key: trademark-watch-state).",
+      "key": "trademark-watch-state"
+    }
+  }
+}

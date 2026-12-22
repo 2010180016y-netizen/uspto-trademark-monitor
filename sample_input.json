@@ -1,0 +1,13 @@
+{
+  "searchTerms": ["NIKE", "OPENAI"],
+  "searchBy": "wordmark",
+  "wordmarkMatch": "contains",
+  "offices": ["USPTO"],
+  "maxResultsPerQuery": 5,
+  "includeDetails": true,
+  "includeProsecutionHistory": false,
+  "sortBy": "relevance",
+  "watchMode": false,
+  "requestDelayMs": 350,
+  "maxRetries": 4
+}

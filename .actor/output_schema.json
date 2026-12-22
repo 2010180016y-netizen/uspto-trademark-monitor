@@ -1,0 +1,31 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Trademark Intelligence output",
+  "properties": {
+    "trademarks": {
+      "type": "string",
+      "title": "Trademarks overview (dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "deadlines": {
+      "type": "string",
+      "title": "Renewals & deadlines view",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=deadlines"
+    },
+    "watch": {
+      "type": "string",
+      "title": "Watch changes view",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=watch"
+    },
+    "clearance": {
+      "type": "string",
+      "title": "Clearance Summary view",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=clearanceSummary"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary (RUN_SUMMARY)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}
