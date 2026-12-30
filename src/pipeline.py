@@ -10,7 +10,7 @@ from . import config
 from .clearance import summarize_terms, verdict_counts
 from .euipo import EuipoAuthError, EuipoClient
 from .http_client import HttpError, PoliteHttpClient
-from .normalize import normalize_euipo, normalize_uspto, parse_date, utc_now, utc_now_iso
+from .normalize import EUIPO_STATUS_GROUP, normalize_euipo, normalize_uspto, parse_date, utc_now, utc_now_iso
 from .notify import (
     WebhookUrlError,
     build_payload,
@@ -207,6 +207,7 @@ class TrademarkPipeline:
         self.effective_max_results = inp["maxResultsPerQuery"]
         # recordId -> list of search terms that matched it (for clearance summaries).
         self._record_terms: dict[str, list[str]] = {}
+        self._term_coverage: dict[tuple[str, str], bool] = {}
 
         # The webhook URL is a secret (Slack incoming webhook tokens are bearer secrets): redact it.
         input_echo: dict[str, Any] = {
@@ -271,6 +272,9 @@ class TrademarkPipeline:
         ) -> None:
             page_from = 0
             added_for_query = 0
+            query_ids: set[str] = set()
+            total_expected: int | None = None
+            valid_response = True
             while added_for_query < max_results:
                 if page_from + page_size > config.USPTO_MAX_RESULT_WINDOW:
                     self.summary["warnings"].append(
@@ -283,6 +287,15 @@ class TrademarkPipeline:
                 hits_obj = resp.get("hits") or {}
                 hits = hits_obj.get("hits") or []
                 total = hits_obj.get("totalValue")
+                if (hits_obj.get("totalRelation", "eq") != "eq"
+                    or resp.get("timedOut") is True or (resp.get("shardsFailed") or 0) != 0):
+                    valid_response = False
+                if type(total) is not int or total < 0 or not isinstance(hits_obj.get("hits"), list):
+                    valid_response = False
+                elif total_expected is None:
+                    total_expected = total
+                elif total_expected != total:
+                    valid_response = False
                 if page_from == 0:
                     self.summary["uspto"]["hitsSeen"] += int(total or 0)
                 if not hits:
@@ -291,7 +304,9 @@ class TrademarkPipeline:
                     src = hit.get("source") or {}
                     serial = str(src.get("id") or hit.get("id") or "")
                     if not serial:
+                        valid_response = False
                         continue
+                    query_ids.add(serial)
                     if serial in seen:
                         # Already collected: remember that this term matched it too
                         # (used by clearance mode to count per-term matches).
@@ -316,6 +331,8 @@ class TrademarkPipeline:
                 if len(hits) < page_size:
                     break
                 page_from += page_size
+            if term in inp["searchTerms"] and owner is None:
+                self._term_coverage[("USPTO", term)] = bool(valid_response and total_expected is not None and len(query_ids) == total_expected)
 
         # 1) exact number lookups (one batch query)
         if inp["serialNumbers"] or inp["registrationNumbers"]:
@@ -418,10 +435,20 @@ class TrademarkPipeline:
         def _collect(rsql: str, term: str | None, search_by: str | None, owner: str | None = None) -> None:
             page = 0
             got = 0
+            query_ids: set[str] = set()
+            total_expected: int | None = None
+            valid_response = True
             while got < max_results:
                 resp = client.search(rsql, page=page, size=page_size, sort=sort)
                 self.summary["euipo"]["searchRequests"] += 1
                 tm_list = resp.get("trademarks") or []
+                total = resp.get("totalElements")
+                if type(total) is not int or total < 0 or not isinstance(resp.get("trademarks"), list):
+                    valid_response = False
+                elif total_expected is None:
+                    total_expected = total
+                elif total_expected != total:
+                    valid_response = False
                 if page == 0:
                     self.summary["euipo"]["hitsSeen"] += int(resp.get("totalElements") or 0)
                 if not tm_list:
@@ -429,7 +456,9 @@ class TrademarkPipeline:
                 for item in tm_list:
                     app_no = str(item.get("applicationNumber") or "").strip()
                     if not app_no:
+                        valid_response = False
                         continue
+                    query_ids.add(app_no)
                     if app_no in seen:
                         if term:
                             terms = seen[app_no].setdefault("_matchedTerms", [])
@@ -454,6 +483,8 @@ class TrademarkPipeline:
                     break
                 if len(tm_list) < page_size:
                     break
+            if term in inp["searchTerms"] and owner is None:
+                self._term_coverage[("EUIPO", term)] = bool(valid_response and total_expected is not None and len(query_ids) == total_expected)
 
         if inp["euipoNumbers"]:
             rsql = build_euipo_rsql(application_numbers=inp["euipoNumbers"])
@@ -686,12 +717,39 @@ class TrademarkPipeline:
             for record in records:
                 for term in self._record_terms.get(record["recordId"], []):
                     records_by_term.setdefault(term, []).append(record)
+            # A scoped search, missing office, or truncated response cannot support
+            # a negative availability conclusion. Preserve observed conflicts.
+            scoped = bool(
+                inp["filedFrom"] or inp["filedTo"] or inp["niceClasses"]
+                or inp["statusFilter"] != "all" or inp["searchBy"] != "wordmark"
+                or inp["wordmarkMatch"] != "contains"
+            )
+            coverage_issues: dict[str, list[str]] = {}
+            for term in inp["searchTerms"]:
+                issues = []
+                if scoped:
+                    issues.append("query restricted by search field, match type, classes, status or filing dates")
+                for office in inp["offices"]:
+                    if not self._term_coverage.get((office, term)):
+                        issues.append(f"{office} search coverage incomplete or unverified")
+                if "EUIPO" in inp["offices"] and (
+                    self.summary["euipo"].get("error")
+                    or self.summary["euipo"].get("skipped")
+                    or inp.get("euipoEnvironment") != "production"
+                ):
+                    issues.append("EUIPO production coverage unavailable")
+                if any(r.get("office") == "EUIPO" and r.get("statusCode") not in EUIPO_STATUS_GROUP
+                       for r in records_by_term.get(term, [])):
+                    issues.append("EUIPO result contains an unrecognized status")
+                if issues:
+                    coverage_issues[term] = issues
             clearance_rows = summarize_terms(
                 inp["searchTerms"],
                 records_by_term,
                 search_by=inp["searchBy"],
                 offices=inp["offices"],
                 include_clear_rows=inp["includeClearRows"],
+                coverage_issues=coverage_issues,
                 now=self.now,
             )
             self.summary["clearance"] = {
@@ -700,6 +758,7 @@ class TrademarkPipeline:
                 "rows": len(clearance_rows),
                 "includeClearRows": bool(inp["includeClearRows"]),
                 "verdicts": verdict_counts(clearance_rows),
+                "coverageIssues": coverage_issues,
                 "method": "keyword heuristic on trademarkName (exact / leading-word / phrase / substring) — not legal advice",
             }
 

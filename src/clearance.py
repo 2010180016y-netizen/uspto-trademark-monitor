@@ -225,6 +225,7 @@ def summarize_terms(
     search_by: str = "wordmark",
     offices: list[str] | None = None,
     include_clear_rows: bool = True,
+    coverage_issues: dict[str, list[str]] | None = None,
     now: datetime | None = None,
 ) -> list[dict[str, Any]]:
     """Build one verdict row per term, optionally dropping CLEAR rows."""
@@ -237,6 +238,14 @@ def summarize_terms(
             offices=offices,
             now=now,
         )
+        issues = (coverage_issues or {}).get(term, [])
+        if issues:
+            if row["verdict"] in ("CLEAR", "DEAD_ONLY"):
+                row["verdict"] = "REVIEW"
+                row["riskLevel"] = "MEDIUM"
+                row["verdictReason"] = "Negative conclusion withheld; manual review required. " + "; ".join(issues) + "."
+            else:
+                row["verdictReason"] += " Coverage limitations: " + "; ".join(issues) + "."
         if row["verdict"] == "CLEAR" and not include_clear_rows:
             continue
         rows.append(row)
